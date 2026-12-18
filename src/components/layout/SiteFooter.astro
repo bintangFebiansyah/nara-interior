@@ -1,0 +1,37 @@
+---
+import { brand } from '@/data/brand';
+import { navigation, type SiteLanguage } from '@/data/navigation';
+
+interface Props { lang: SiteLanguage }
+const { lang } = Astro.props;
+const navItems = navigation[lang];
+const note = lang === 'id'
+  ? 'NARA Living & Space merupakan brand konseptual yang dibuat untuk demonstrasi portofolio.'
+  : 'NARA Living & Space is a conceptual brand created for portfolio demonstration.';
+const copyright = lang === 'id' ? 'Seluruh hak cipta dilindungi.' : 'All rights reserved.';
+---
+<footer class="border-t border-nara-walnut/15 bg-[#EEE8DE]">
+  <div class="mx-auto grid max-w-[1440px] gap-10 px-5 py-12 sm:px-8 md:grid-cols-[1.4fr_1fr] lg:px-12 lg:py-16">
+    <div class="max-w-md">
+      <a href={lang === 'id' ? '/' : '/en/'} class="inline-flex flex-col leading-none" aria-label={brand.fullName}>
+        <span class="font-display text-3xl font-medium tracking-[0.08em] text-nara-walnut">{brand.name}</span>
+        <span class="mt-1 font-sans text-[0.55rem] font-semibold tracking-[0.27em] text-nara-walnut/80">{brand.descriptor}</span>
+      </a>
+      <p class="mt-5 text-sm leading-7 text-nara-charcoal/65">{brand.tagline}</p>
+      <p class="mt-4 max-w-sm text-xs leading-6 text-nara-charcoal/55">{note}</p>
+    </div>
+
+    <div class="md:justify-self-end">
+      <p class="text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-nara-walnut">{lang === 'id' ? 'Navigasi' : 'Explore'}</p>
+      <nav class="mt-4 grid grid-cols-2 gap-x-8 gap-y-3" aria-label={lang === 'id' ? 'Navigasi footer' : 'Footer navigation'}>
+        {navItems.map((item) => <a href={item.path} class="text-sm text-nara-charcoal/70 transition-colors hover:text-nara-walnut">{item.label}</a>)}
+      </nav>
+    </div>
+  </div>
+  <div class="border-t border-nara-walnut/10">
+    <div class="mx-auto flex max-w-[1440px] flex-col gap-2 px-5 py-5 text-[0.68rem] text-nara-charcoal/55 sm:px-8 md:flex-row md:items-center md:justify-between lg:px-12">
+      <span>© {new Date().getFullYear()} {brand.fullName}. {copyright}</span>
+      <span>{lang === 'id' ? 'Dirancang dengan perhatian pada setiap detail.' : 'Thoughtfully designed, down to every detail.'}</span>
+    </div>
+  </div>
+</footer>

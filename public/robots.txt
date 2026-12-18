@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+# Add sitemap URL after the public domain and sitemap are configured.
