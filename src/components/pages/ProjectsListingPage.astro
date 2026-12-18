@@ -1,0 +1,171 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import ProjectCard from '@/components/projects/ProjectCard.astro';
+import SectionHeading from '@/components/ui/SectionHeading.astro';
+import type { SiteLanguage } from '@/data/navigation';
+import { projectsPageContent } from '@/data/pages';
+import { commercialProjects, residentialProjects } from '@/data/projects';
+
+interface Props {
+  lang: SiteLanguage;
+}
+
+const { lang } = Astro.props;
+const copy = projectsPageContent[lang];
+const [leadResidential, ...otherResidential] = residentialProjects;
+const [leadCommercial, ...otherCommercial] = commercialProjects;
+---
+<BaseLayout lang={lang} title={copy.meta.title} description={copy.meta.description}>
+  <section class="bg-nara-ivory pb-12 pt-12 sm:pb-16 sm:pt-16 lg:pt-20">
+    <div class="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
+      <p class="text-[0.68rem] font-semibold uppercase tracking-[0.22em] text-nara-walnut">{copy.hero.eyebrow}</p>
+      <h1 class="mt-4 max-w-4xl font-display text-[clamp(2.4rem,5vw,4.5rem)] leading-[1.04] font-normal tracking-[-0.025em] text-nara-charcoal">
+        {copy.hero.title}
+      </h1>
+      <p class="mt-6 max-w-2xl text-sm leading-7 text-nara-charcoal/80 sm:text-base sm:leading-8">
+        {copy.hero.subtitle}
+      </p>
+      <p class="mt-6 max-w-3xl border-l-2 border-nara-walnut/45 pl-4 text-xs leading-6 text-nara-charcoal/75">
+        {copy.hero.disclosure}
+      </p>
+
+      <div
+        class="mt-10 flex flex-col gap-4 border-t border-nara-walnut/15 pt-6 sm:flex-row sm:items-center sm:justify-between"
+        data-project-filter-group
+      >
+        <div class="flex flex-wrap items-center gap-2.5" role="navigation" aria-label={copy.filters.label}>
+          <a
+            href="#all-projects"
+            data-filter-value="all"
+            class="inline-flex min-h-10 items-center rounded-full bg-nara-walnut px-4 text-xs font-semibold text-nara-ivory transition-colors hover:bg-nara-charcoal"
+          >
+            {copy.filters.all}
+          </a>
+          <a
+            href="#residential-projects"
+            data-filter-value="residential"
+            class="inline-flex min-h-10 items-center rounded-full border border-nara-walnut/30 bg-[#F9F6F0] px-4 text-xs font-medium text-nara-charcoal transition-colors hover:border-nara-walnut hover:text-nara-walnut"
+          >
+            {copy.filters.residential}
+          </a>
+          <a
+            href="#commercial-projects"
+            data-filter-value="commercial"
+            class="inline-flex min-h-10 items-center rounded-full border border-nara-walnut/30 bg-[#F9F6F0] px-4 text-xs font-medium text-nara-charcoal transition-colors hover:border-nara-walnut hover:text-nara-walnut"
+          >
+            {copy.filters.commercial}
+          </a>
+        </div>
+        <p class="max-w-md text-xs leading-5 text-nara-charcoal/68">{copy.filters.phaseNote}</p>
+      </div>
+    </div>
+  </section>
+
+  <div id="all-projects" data-projects-container>
+    <section id="residential-projects" class="scroll-mt-24 border-t border-nara-walnut/12 bg-[#EFE9DF] py-16 sm:py-20 lg:py-24">
+      <div class="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
+        <SectionHeading
+          eyebrow="01 · RESIDENTIAL"
+          heading={lang === 'id' ? 'Konsep Interior Hunian' : 'Residential Interior Concepts'}
+          intro={
+            lang === 'id'
+              ? 'Tiga studi konsep rumah dan apartemen yang menekankan kenyamanan harian, penyimpanan terintegrasi, dan cahaya alami.'
+              : 'Three residential studies exploring calm daily routines, built-in storage, and natural daylighting.'
+          }
+          maxWidth="wide"
+        />
+
+        {leadResidential && (
+          <div class="mt-10">
+            <ProjectCard
+              project={leadResidential}
+              lang={lang}
+              variant="lead"
+              ctaLabel={copy.labels.viewDetail}
+              categoryLabel={copy.labels.residential}
+            />
+          </div>
+        )}
+
+        <div class="mt-12 grid gap-10 border-t border-nara-walnut/15 pt-10 md:grid-cols-2 lg:gap-14 lg:pt-12">
+          {otherResidential.map((project, index) => (
+            <div class:list={[index === 1 && 'md:mt-10']}>
+              <ProjectCard
+                project={project}
+                lang={lang}
+                ctaLabel={copy.labels.viewDetail}
+                categoryLabel={copy.labels.residential}
+              />
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section id="commercial-projects" class="scroll-mt-24 border-t border-nara-walnut/12 bg-nara-ivory py-16 sm:py-20 lg:py-24">
+      <div class="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
+        <SectionHeading
+          eyebrow="02 · COMMERCIAL"
+          heading={lang === 'id' ? 'Konsep Ruang Kerja & Komersial' : 'Commercial & Workplace Concepts'}
+          intro={
+            lang === 'id'
+              ? 'Tiga studi konsep kantor dan area penerimaan tamu yang menjaga keseimbangan fokus kerja, akustik, dan keramahan visual.'
+              : 'Three workplace and reception studies balancing daily focus, acoustic comfort, and warm hospitality.'
+          }
+          maxWidth="wide"
+        />
+
+        {leadCommercial && (
+          <div class="mt-10">
+            <ProjectCard
+              project={leadCommercial}
+              lang={lang}
+              variant="lead"
+              reverseLead={true}
+              ctaLabel={copy.labels.viewDetail}
+              categoryLabel={copy.labels.commercial}
+            />
+          </div>
+        )}
+
+        <div class="mt-12 grid gap-10 border-t border-nara-walnut/15 pt-10 md:grid-cols-2 lg:gap-14 lg:pt-12">
+          {otherCommercial.map((project, index) => (
+            <div class:list={[index === 1 && 'md:mt-10']}>
+              <ProjectCard
+                project={project}
+                lang={lang}
+                ctaLabel={copy.labels.viewDetail}
+                categoryLabel={copy.labels.commercial}
+              />
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <section class="bg-nara-charcoal py-16 text-nara-ivory sm:py-20">
+    <div class="mx-auto grid max-w-[1440px] gap-8 px-5 sm:px-8 lg:grid-cols-12 lg:items-end lg:px-12">
+      <div class="lg:col-span-7">
+        <p class="text-[0.68rem] font-semibold uppercase tracking-[0.22em] text-nara-sand">
+          {lang === 'id' ? 'DISKUSI KONSEP' : 'PROJECT INQUIRY'}
+        </p>
+        <h2 class="mt-4 font-display text-[clamp(2rem,3.8vw,3.25rem)] leading-[1.08] font-normal text-nara-ivory">
+          {copy.labels.similarCtaTitle}
+        </h2>
+        <p class="mt-4 max-w-xl text-sm leading-7 text-nara-ivory/80 sm:text-base sm:leading-8">
+          {copy.labels.similarCtaBody}
+        </p>
+      </div>
+      <div class="flex flex-col gap-3 sm:flex-row lg:col-span-5 lg:justify-end">
+        <a
+          href={copy.labels.contactHref}
+          class="inline-flex min-h-12 items-center justify-center rounded-full bg-nara-ivory px-7 text-xs font-semibold tracking-wide text-nara-charcoal transition-colors hover:bg-nara-sand"
+        >
+          <span>{lang === 'id' ? 'Konsultasikan Proyek' : 'Discuss Your Project'}</span>
+          <span class="ml-2.5" aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

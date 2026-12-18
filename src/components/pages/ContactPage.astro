@@ -1,0 +1,132 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import SectionHeading from '@/components/ui/SectionHeading.astro';
+import { contactConfig, isWhatsappConfigured } from '@/data/contact';
+import type { SiteLanguage } from '@/data/navigation';
+import { contactPageContent } from '@/data/pages';
+
+interface Props {
+  lang: SiteLanguage;
+}
+
+const { lang } = Astro.props;
+const copy = contactPageContent[lang];
+const whatsappReady = isWhatsappConfigured();
+---
+<BaseLayout lang={lang} title={copy.meta.title} description={copy.meta.description}>
+  <section class="bg-nara-ivory pb-14 pt-12 sm:pb-16 sm:pt-16 lg:pb-20 lg:pt-20">
+    <div class="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
+      <p class="text-[0.68rem] font-semibold uppercase tracking-[0.22em] text-nara-walnut">{copy.hero.eyebrow}</p>
+      <h1 class="mt-4 max-w-4xl font-display text-[clamp(2.4rem,5vw,4.5rem)] leading-[1.04] font-normal tracking-[-0.025em] text-nara-charcoal">
+        {copy.hero.title}
+      </h1>
+      <p class="mt-6 max-w-2xl text-sm leading-7 text-nara-charcoal/80 sm:text-base sm:leading-8">
+        {copy.hero.subtitle}
+      </p>
+    </div>
+  </section>
+
+  <section class="border-t border-nara-walnut/12 bg-[#EFE9DF] py-16 sm:py-20 lg:py-24">
+    <div class="mx-auto grid max-w-[1440px] gap-12 px-5 sm:px-8 lg:grid-cols-12 lg:px-12">
+      <div class="lg:col-span-5">
+        <SectionHeading eyebrow={copy.prepare.eyebrow} heading={copy.prepare.heading} intro={copy.prepare.intro} maxWidth="narrow" />
+      </div>
+
+      <div class="grid gap-8 sm:grid-cols-2 lg:col-span-7">
+        {copy.prepare.items.map((item) => (
+          <div class="border-t border-nara-walnut/25 pt-5">
+            <span class="font-display text-2xl text-nara-walnut">{item.number}</span>
+            <h2 class="mt-3 font-display text-2xl leading-snug font-normal text-nara-charcoal">{item.title}</h2>
+            <p class="mt-2.5 text-sm leading-7 text-nara-charcoal/80">{item.detail}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="border-t border-nara-walnut/12 bg-nara-ivory py-16 sm:py-20 lg:py-24">
+    <div class="mx-auto grid max-w-[1440px] gap-12 px-5 sm:px-8 lg:grid-cols-12 lg:px-12">
+      <div class="lg:col-span-7">
+        <SectionHeading eyebrow={copy.channels.eyebrow} heading={copy.channels.heading} intro={copy.channels.intro} maxWidth="wide" />
+
+        <div class="mt-10 grid gap-6 sm:grid-cols-2">
+          <div class="border border-nara-walnut/20 bg-[#F9F6F0] p-6 sm:p-7">
+            <p class="text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-nara-walnut">01 · WHATSAPP</p>
+            <h3 class="mt-3 font-display text-2xl font-normal text-nara-charcoal">{copy.channels.whatsappTitle}</h3>
+            <p class="mt-3 text-sm leading-7 text-nara-charcoal/78">
+              {whatsappReady ? copy.channels.whatsappConfigured : copy.channels.whatsappPending}
+            </p>
+          </div>
+
+          <div class="border border-nara-walnut/20 bg-[#F9F6F0] p-6 sm:p-7">
+            <p class="text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-nara-walnut">02 · CONSULTATION BRIEF</p>
+            <h3 class="mt-3 font-display text-2xl font-normal text-nara-charcoal">{copy.channels.formTitle}</h3>
+            <p class="mt-3 text-sm leading-7 text-nara-charcoal/78">{copy.channels.formPending}</p>
+          </div>
+        </div>
+
+        <div class="mt-8 border-t border-nara-walnut/15 pt-6">
+          <p class="text-xs font-semibold uppercase tracking-[0.16em] text-nara-walnut">{copy.channels.formFieldsPreviewLabel}</p>
+          <ul class="mt-4 grid gap-2.5 text-sm text-nara-charcoal/80 sm:grid-cols-2">
+            {copy.channels.formFieldsPreview.map((field) => (
+              <li class="flex items-start gap-2.5">
+                <span class="mt-2 size-1.5 shrink-0 rounded-full bg-nara-sage" aria-hidden="true"></span>
+                <span>{field}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      <aside class="lg:col-span-5">
+        <div class="border border-nara-walnut/20 bg-nara-sand/30 p-7 sm:p-9">
+          <p class="text-[0.68rem] font-semibold uppercase tracking-[0.2em] text-nara-walnut">{copy.configCard.eyebrow}</p>
+          <h2 class="mt-3 font-display text-3xl leading-tight font-normal text-nara-charcoal">
+            {copy.configCard.heading}
+          </h2>
+          <p class="mt-3 text-sm leading-6 text-nara-charcoal/78">{copy.configCard.demoNote}</p>
+
+          <dl class="mt-7 divide-y divide-nara-walnut/15 border-y border-nara-walnut/15 text-sm">
+            <div class="py-3.5">
+              <dt class="text-xs font-semibold uppercase tracking-[0.14em] text-nara-walnut">{copy.configCard.labels.whatsapp}</dt>
+              <dd class="mt-1 text-nara-charcoal/80">
+                {whatsappReady
+                  ? `${copy.configCard.configuredWhatsappPrefix} +${contactConfig.whatsappNumber}`
+                  : copy.configCard.unconfiguredValue}
+              </dd>
+            </div>
+            <div class="py-3.5">
+              <dt class="text-xs font-semibold uppercase tracking-[0.14em] text-nara-walnut">{copy.configCard.labels.email}</dt>
+              <dd class="mt-1 text-nara-charcoal/80">{contactConfig.email ?? copy.configCard.unconfiguredValue}</dd>
+            </div>
+            <div class="py-3.5">
+              <dt class="text-xs font-semibold uppercase tracking-[0.14em] text-nara-walnut">{copy.configCard.labels.studio}</dt>
+              <dd class="mt-1 text-nara-charcoal/80">{contactConfig.studioAddress ?? copy.configCard.unconfiguredValue}</dd>
+            </div>
+            <div class="py-3.5">
+              <dt class="text-xs font-semibold uppercase tracking-[0.14em] text-nara-walnut">{copy.configCard.labels.hours}</dt>
+              <dd class="mt-1 text-nara-charcoal/80">{contactConfig.operatingHours[lang] ?? copy.configCard.unconfiguredValue}</dd>
+            </div>
+            <div class="py-3.5">
+              <dt class="text-xs font-semibold uppercase tracking-[0.14em] text-nara-walnut">{copy.configCard.labels.social}</dt>
+              <dd class="mt-1 text-nara-charcoal/80">
+                {contactConfig.socialHandles.some((item) => item.handle)
+                  ? contactConfig.socialHandles.filter((item) => item.handle).map((item) => `${item.label}: ${item.handle}`).join(' · ')
+                  : copy.configCard.unconfiguredValue}
+              </dd>
+            </div>
+          </dl>
+
+          <div class="mt-7 flex flex-wrap gap-4 text-xs font-semibold uppercase tracking-[0.14em] text-nara-walnut">
+            <a href={copy.links.projectsHref} class="border-b border-nara-walnut/40 pb-1 transition-colors hover:text-nara-charcoal">
+              {copy.links.projectsLabel} →
+            </a>
+            <a href={copy.links.processHref} class="border-b border-nara-walnut/40 pb-1 transition-colors hover:text-nara-charcoal">
+              {copy.links.processLabel} →
+            </a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>

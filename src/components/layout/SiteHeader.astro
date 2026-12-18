@@ -28,7 +28,11 @@ const consultationLabel = lang === 'id' ? 'Konsultasikan Proyek' : 'Discuss Your
 
     <nav class="hidden items-center gap-5 lg:flex xl:gap-7" aria-label={lang === 'id' ? 'Navigasi utama' : 'Primary navigation'}>
       {navItems.map((item) => {
-        const isActive = normalizedCurrent === normalizePath(item.path);
+        const itemPath = normalizePath(item.path);
+        const isProjectsSection =
+          (itemPath === '/projects/' && normalizedCurrent.startsWith('/projects/')) ||
+          (itemPath === '/en/projects/' && normalizedCurrent.startsWith('/en/projects/'));
+        const isActive = normalizedCurrent === itemPath || isProjectsSection;
         return (
           <a
             href={item.path}
@@ -114,7 +118,11 @@ const consultationLabel = lang === 'id' ? 'Konsultasikan Proyek' : 'Discuss Your
   >
     <div class="mx-auto flex max-w-[1440px] flex-col">
       {navItems.map((item) => {
-        const isActive = normalizedCurrent === normalizePath(item.path);
+        const itemPath = normalizePath(item.path);
+        const isProjectsSection =
+          (itemPath === '/projects/' && normalizedCurrent.startsWith('/projects/')) ||
+          (itemPath === '/en/projects/' && normalizedCurrent.startsWith('/en/projects/'));
+        const isActive = normalizedCurrent === itemPath || isProjectsSection;
         return (
           <a
             href={item.path}

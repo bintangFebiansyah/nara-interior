@@ -11,6 +11,7 @@ interface Props {
 
 const { lang, copy } = Astro.props;
 const [leadProject, ...secondaryProjects] = featuredProjects;
+const getDetailHref = (slug: string) => (lang === 'id' ? `/projects/${slug}/` : `/en/projects/${slug}/`);
 ---
 <section class="border-t border-nara-walnut/12 bg-nara-ivory py-16 sm:py-20 lg:py-28">
   <div class="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
@@ -31,7 +32,7 @@ const [leadProject, ...secondaryProjects] = featuredProjects;
     {leadProject && (
       <article class="mt-12 grid gap-8 border-t border-nara-walnut/15 pt-10 lg:mt-14 lg:grid-cols-12 lg:items-center lg:gap-12">
         <a
-          href={copy.viewAllHref}
+          href={getDetailHref(leadProject.slug)}
           class="group block overflow-hidden rounded-sm bg-nara-sand/40 lg:col-span-7"
         >
           <img
@@ -56,7 +57,7 @@ const [leadProject, ...secondaryProjects] = featuredProjects;
           </div>
 
           <h3 class="mt-5 font-display text-3xl leading-tight font-normal text-nara-charcoal sm:text-4xl">
-            <a href={copy.viewAllHref} class="transition-colors hover:text-nara-walnut">
+            <a href={getDetailHref(leadProject.slug)} class="transition-colors hover:text-nara-walnut">
               {leadProject.title[lang]}
             </a>
           </h3>
@@ -76,7 +77,7 @@ const [leadProject, ...secondaryProjects] = featuredProjects;
           </ul>
 
           <a
-            href={copy.viewAllHref}
+            href={getDetailHref(leadProject.slug)}
             class="mt-7 inline-flex min-h-11 items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.15em] text-nara-walnut transition-colors hover:text-nara-charcoal"
           >
             <span>{copy.cardCtaLabel}</span>
@@ -87,58 +88,61 @@ const [leadProject, ...secondaryProjects] = featuredProjects;
     )}
 
     <div class="mt-12 grid gap-10 border-t border-nara-walnut/15 pt-10 md:grid-cols-2 md:gap-10 lg:mt-16 lg:gap-14 lg:pt-12">
-      {secondaryProjects.map((project, index) => (
-        <article class:list={['flex flex-col', index === 1 && 'md:mt-10']}>
-          <a href={copy.viewAllHref} class="group block overflow-hidden rounded-sm bg-nara-sand/40">
-            <img
-              src={project.image.src}
-              alt={project.image.alt[lang]}
-              width={project.image.width}
-              height={project.image.height}
-              loading="lazy"
-              decoding="async"
-              class="aspect-[4/3] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.025]"
-            />
-          </a>
-
-          <div class="mt-5 flex flex-wrap items-center gap-2">
-            <span class="rounded-full bg-nara-walnut/12 px-3 py-1 text-[0.65rem] font-semibold uppercase tracking-[0.16em] text-nara-walnut">
-              {project.statusLabel[lang]}
-            </span>
-            <span class="rounded-full border border-nara-sage/45 bg-nara-sage/12 px-3 py-1 text-[0.65rem] font-semibold uppercase tracking-[0.16em] text-nara-charcoal/80">
-              {copy.categoryLabels[project.category]}
-            </span>
-          </div>
-
-          <h3 class="mt-4 font-display text-2xl leading-tight font-normal text-nara-charcoal sm:text-3xl">
-            <a href={copy.viewAllHref} class="transition-colors hover:text-nara-walnut">
-              {project.title[lang]}
+      {secondaryProjects.map((project, index) => {
+        const detailHref = getDetailHref(project.slug);
+        return (
+          <article class:list={['flex flex-col', index === 1 && 'md:mt-10']}>
+            <a href={detailHref} class="group block overflow-hidden rounded-sm bg-nara-sand/40">
+              <img
+                src={project.image.src}
+                alt={project.image.alt[lang]}
+                width={project.image.width}
+                height={project.image.height}
+                loading="lazy"
+                decoding="async"
+                class="aspect-[4/3] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.025]"
+              />
             </a>
-          </h3>
-          <p class="mt-1.5 text-xs font-medium uppercase tracking-[0.14em] text-nara-charcoal/65">
-            {project.roomType[lang]} · {project.style}
-          </p>
-          <p class="mt-4 text-sm leading-7 text-nara-charcoal/80">
-            {project.summary[lang]}
-          </p>
 
-          <ul class="mt-5 flex flex-wrap gap-2" aria-label={lang === 'id' ? 'Palet material' : 'Material palette'}>
-            {project.materials.map((material) => (
-              <li class="border border-nara-walnut/20 px-2.5 py-1 text-xs text-nara-charcoal/78">
-                {material}
-              </li>
-            ))}
-          </ul>
+            <div class="mt-5 flex flex-wrap items-center gap-2">
+              <span class="rounded-full bg-nara-walnut/12 px-3 py-1 text-[0.65rem] font-semibold uppercase tracking-[0.16em] text-nara-walnut">
+                {project.statusLabel[lang]}
+              </span>
+              <span class="rounded-full border border-nara-sage/45 bg-nara-sage/12 px-3 py-1 text-[0.65rem] font-semibold uppercase tracking-[0.16em] text-nara-charcoal/80">
+                {copy.categoryLabels[project.category]}
+              </span>
+            </div>
 
-          <a
-            href={copy.viewAllHref}
-            class="mt-6 inline-flex min-h-11 items-center gap-2.5 self-start text-xs font-semibold uppercase tracking-[0.15em] text-nara-walnut transition-colors hover:text-nara-charcoal"
-          >
-            <span>{copy.cardCtaLabel}</span>
-            <span aria-hidden="true">↗</span>
-          </a>
-        </article>
-      ))}
+            <h3 class="mt-4 font-display text-2xl leading-tight font-normal text-nara-charcoal sm:text-3xl">
+              <a href={detailHref} class="transition-colors hover:text-nara-walnut">
+                {project.title[lang]}
+              </a>
+            </h3>
+            <p class="mt-1.5 text-xs font-medium uppercase tracking-[0.14em] text-nara-charcoal/65">
+              {project.roomType[lang]} · {project.style}
+            </p>
+            <p class="mt-4 text-sm leading-7 text-nara-charcoal/80">
+              {project.summary[lang]}
+            </p>
+
+            <ul class="mt-5 flex flex-wrap gap-2" aria-label={lang === 'id' ? 'Palet material' : 'Material palette'}>
+              {project.materials.map((material) => (
+                <li class="border border-nara-walnut/20 px-2.5 py-1 text-xs text-nara-charcoal/78">
+                  {material}
+                </li>
+              ))}
+            </ul>
+
+            <a
+              href={detailHref}
+              class="mt-6 inline-flex min-h-11 items-center gap-2.5 self-start text-xs font-semibold uppercase tracking-[0.15em] text-nara-walnut transition-colors hover:text-nara-charcoal"
+            >
+              <span>{copy.cardCtaLabel}</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </article>
+        );
+      })}
     </div>
   </div>
 </section>

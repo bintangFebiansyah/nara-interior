@@ -1,0 +1,143 @@
+---
+import type { SiteLanguage } from '@/data/navigation';
+import type { ConceptProject } from '@/data/projects';
+
+interface Props {
+  project: ConceptProject;
+  lang: SiteLanguage;
+  variant?: 'lead' | 'grid';
+  reverseLead?: boolean;
+  ctaLabel: string;
+  categoryLabel: string;
+}
+
+const {
+  project,
+  lang,
+  variant = 'grid',
+  reverseLead = false,
+  ctaLabel,
+  categoryLabel,
+} = Astro.props;
+
+const detailHref = lang === 'id' ? `/projects/${project.slug}/` : `/en/projects/${project.slug}/`;
+---
+{variant === 'lead' ? (
+  <article
+    data-project-card
+    data-category={project.category}
+    class="grid gap-8 border-t border-nara-walnut/15 pt-10 lg:grid-cols-12 lg:items-center lg:gap-12"
+  >
+    <a
+      href={detailHref}
+      class:list={[
+        'group block overflow-hidden rounded-sm bg-nara-sand/40 lg:col-span-7',
+        reverseLead && 'lg:order-2',
+      ]}
+    >
+      <img
+        src={project.image.src}
+        alt={project.image.alt[lang]}
+        width={project.image.width}
+        height={project.image.height}
+        loading="lazy"
+        decoding="async"
+        class="aspect-[4/3] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.025]"
+      />
+    </a>
+
+    <div class:list={['lg:col-span-5', reverseLead && 'lg:order-1']}>
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="rounded-full bg-nara-walnut/12 px-3 py-1 text-[0.65rem] font-semibold uppercase tracking-[0.16em] text-nara-walnut">
+          {project.statusLabel[lang]}
+        </span>
+        <span class="rounded-full border border-nara-sage/45 bg-nara-sage/12 px-3 py-1 text-[0.65rem] font-semibold uppercase tracking-[0.16em] text-nara-charcoal/80">
+          {categoryLabel}
+        </span>
+      </div>
+
+      <h3 class="mt-5 font-display text-3xl leading-tight font-normal text-nara-charcoal sm:text-4xl">
+        <a href={detailHref} class="transition-colors hover:text-nara-walnut">
+          {project.title[lang]}
+        </a>
+      </h3>
+      <p class="mt-2 text-xs font-medium uppercase tracking-[0.14em] text-nara-charcoal/65">
+        {project.roomType[lang]} · {project.style}
+      </p>
+      <p class="mt-5 text-sm leading-7 text-nara-charcoal/80 sm:text-base sm:leading-8">
+        {project.summary[lang]}
+      </p>
+
+      <ul class="mt-6 flex flex-wrap gap-2" aria-label={lang === 'id' ? 'Palet material' : 'Material palette'}>
+        {project.materials.map((material) => (
+          <li class="border border-nara-walnut/20 px-3 py-1 text-xs text-nara-charcoal/78">
+            {material}
+          </li>
+        ))}
+      </ul>
+
+      <a
+        href={detailHref}
+        class="mt-7 inline-flex min-h-11 items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.15em] text-nara-walnut transition-colors hover:text-nara-charcoal"
+      >
+        <span>{ctaLabel}</span>
+        <span aria-hidden="true">↗</span>
+      </a>
+    </div>
+  </article>
+) : (
+  <article
+    data-project-card
+    data-category={project.category}
+    class="flex flex-col"
+  >
+    <a href={detailHref} class="group block overflow-hidden rounded-sm bg-nara-sand/40">
+      <img
+        src={project.image.src}
+        alt={project.image.alt[lang]}
+        width={project.image.width}
+        height={project.image.height}
+        loading="lazy"
+        decoding="async"
+        class="aspect-[4/3] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.025]"
+      />
+    </a>
+
+    <div class="mt-5 flex flex-wrap items-center gap-2">
+      <span class="rounded-full bg-nara-walnut/12 px-3 py-1 text-[0.65rem] font-semibold uppercase tracking-[0.16em] text-nara-walnut">
+        {project.statusLabel[lang]}
+      </span>
+      <span class="rounded-full border border-nara-sage/45 bg-nara-sage/12 px-3 py-1 text-[0.65rem] font-semibold uppercase tracking-[0.16em] text-nara-charcoal/80">
+        {categoryLabel}
+      </span>
+    </div>
+
+    <h3 class="mt-4 font-display text-2xl leading-tight font-normal text-nara-charcoal sm:text-3xl">
+      <a href={detailHref} class="transition-colors hover:text-nara-walnut">
+        {project.title[lang]}
+      </a>
+    </h3>
+    <p class="mt-1.5 text-xs font-medium uppercase tracking-[0.14em] text-nara-charcoal/65">
+      {project.roomType[lang]} · {project.style}
+    </p>
+    <p class="mt-4 text-sm leading-7 text-nara-charcoal/80">
+      {project.summary[lang]}
+    </p>
+
+    <ul class="mt-5 flex flex-wrap gap-2" aria-label={lang === 'id' ? 'Palet material' : 'Material palette'}>
+      {project.materials.map((material) => (
+        <li class="border border-nara-walnut/20 px-2.5 py-1 text-xs text-nara-charcoal/78">
+          {material}
+        </li>
+      ))}
+    </ul>
+
+    <a
+      href={detailHref}
+      class="mt-6 inline-flex min-h-11 items-center gap-2.5 self-start text-xs font-semibold uppercase tracking-[0.15em] text-nara-walnut transition-colors hover:text-nara-charcoal"
+    >
+      <span>{ctaLabel}</span>
+      <span aria-hidden="true">↗</span>
+    </a>
+  </article>
+)}

@@ -1,0 +1,150 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import SectionHeading from '@/components/ui/SectionHeading.astro';
+import { brand } from '@/data/brand';
+import type { SiteLanguage } from '@/data/navigation';
+import { aboutPageContent } from '@/data/pages';
+
+interface Props {
+  lang: SiteLanguage;
+}
+
+const { lang } = Astro.props;
+const copy = aboutPageContent[lang];
+---
+<BaseLayout lang={lang} title={copy.meta.title} description={copy.meta.description}>
+  <section class="bg-nara-ivory pb-16 pt-12 sm:pb-20 sm:pt-16 lg:pb-24 lg:pt-20">
+    <div class="mx-auto grid max-w-[1440px] gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:items-end lg:gap-12 lg:px-12">
+      <div class="lg:col-span-6">
+        <p class="text-[0.68rem] font-semibold uppercase tracking-[0.22em] text-nara-walnut">{copy.hero.eyebrow}</p>
+        <h1 class="mt-4 font-display text-[clamp(2.4rem,5vw,4.5rem)] leading-[1.03] font-normal tracking-[-0.025em] text-nara-charcoal">
+          {copy.hero.title}
+        </h1>
+        <p class="mt-6 max-w-xl text-sm leading-7 text-nara-charcoal/80 sm:text-base sm:leading-8">
+          {copy.hero.subtitle}
+        </p>
+      </div>
+
+      <div class="lg:col-span-6">
+        <div class="overflow-hidden rounded-sm bg-nara-sand/40">
+          <img
+            src="/images/hero-japandi-concept.jpg"
+            alt={copy.hero.imageAlt}
+            width="1344"
+            height="756"
+            loading="eager"
+            fetchpriority="high"
+            decoding="async"
+            class="aspect-[16/10] w-full object-cover"
+          />
+        </div>
+        <p class="mt-2.5 text-right text-[0.68rem] tracking-wide text-nara-charcoal/65">
+          Concept Visualization — {brand.fullName}
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-t border-nara-walnut/12 bg-[#EFE9DF] py-16 sm:py-20 lg:py-24">
+    <div class="mx-auto grid max-w-[1440px] gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:gap-12 lg:px-12">
+      <div class="lg:col-span-5">
+        <SectionHeading eyebrow={copy.intro.eyebrow} heading={copy.intro.heading} maxWidth="narrow" />
+      </div>
+      <div class="space-y-5 lg:col-span-6 lg:col-start-7">
+        {copy.intro.paragraphs.map((paragraph) => (
+          <p class="text-sm leading-7 text-nara-charcoal/82 sm:text-base sm:leading-8">
+            {paragraph}
+          </p>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="border-t border-nara-walnut/12 bg-nara-ivory py-16 sm:py-20 lg:py-24">
+    <div class="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
+      <SectionHeading eyebrow={copy.philosophy.eyebrow} heading={copy.philosophy.heading} maxWidth="wide" />
+
+      <div class="mt-12 grid gap-8 md:grid-cols-3 lg:gap-12">
+        {copy.philosophy.pillars.map((pillar) => (
+          <div class="border-t border-nara-walnut/25 pt-6">
+            <span class="font-display text-2xl text-nara-walnut">{pillar.number}</span>
+            <h3 class="mt-3 font-display text-3xl leading-snug font-normal text-nara-charcoal">{pillar.title}</h3>
+            <p class="mt-3 text-sm leading-7 text-nara-charcoal/80">{pillar.description}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="border-t border-nara-walnut/12 bg-nara-sand/30 py-16 sm:py-20 lg:py-24">
+    <div class="mx-auto grid max-w-[1440px] gap-12 px-5 sm:px-8 lg:grid-cols-12 lg:px-12">
+      <div class="lg:col-span-5">
+        <SectionHeading eyebrow={copy.approach.eyebrow} heading={copy.approach.heading} maxWidth="narrow" />
+        <p class="mt-5 text-sm leading-7 text-nara-charcoal/80 sm:text-base sm:leading-8">{copy.approach.body}</p>
+      </div>
+
+      <ol class="divide-y divide-nara-walnut/15 border-y border-nara-walnut/15 lg:col-span-6 lg:col-start-7">
+        {copy.approach.stages.map((stage, index) => (
+          <li class="flex items-baseline gap-5 py-4 sm:py-5">
+            <span class="font-display text-xl text-nara-walnut">0{index + 1}</span>
+            <span class="font-display text-2xl font-normal text-nara-charcoal">{stage}</span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="border-t border-nara-walnut/12 bg-nara-ivory py-16 sm:py-20 lg:py-24">
+    <div class="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
+      <SectionHeading eyebrow={copy.scope.eyebrow} heading={copy.scope.heading} maxWidth="wide" />
+
+      <div class="mt-12 grid gap-8 md:grid-cols-2 lg:gap-12">
+        {copy.scope.cards.map((card) => (
+          <article class="border border-nara-walnut/18 bg-[#F9F6F0] p-7 sm:p-9">
+            <span class="inline-flex rounded-full border border-nara-sage/45 bg-nara-sage/12 px-3 py-1 text-[0.65rem] font-semibold uppercase tracking-[0.16em] text-nara-charcoal/80">
+              {card.tag}
+            </span>
+            <h3 class="mt-5 font-display text-3xl leading-tight font-normal text-nara-charcoal">{card.title}</h3>
+            <p class="mt-4 text-sm leading-7 text-nara-charcoal/80">{card.description}</p>
+            <ul class="mt-6 space-y-2 border-t border-nara-walnut/12 pt-5 text-xs font-medium text-nara-charcoal/78">
+              {card.focuses.map((focus) => (
+                <li class="flex items-center gap-2.5">
+                  <span class="size-1.5 rounded-full bg-nara-walnut" aria-hidden="true"></span>
+                  <span>{focus}</span>
+                </li>
+              ))}
+            </ul>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-nara-charcoal py-16 text-nara-ivory sm:py-20">
+    <div class="mx-auto grid max-w-[1440px] gap-8 px-5 sm:px-8 lg:grid-cols-12 lg:items-end lg:px-12">
+      <div class="lg:col-span-7">
+        <p class="text-[0.68rem] font-semibold uppercase tracking-[0.22em] text-nara-sand">{copy.cta.eyebrow}</p>
+        <h2 class="mt-4 font-display text-[clamp(2rem,3.8vw,3.25rem)] leading-[1.08] font-normal text-nara-ivory">
+          {copy.cta.heading}
+        </h2>
+        <p class="mt-4 max-w-xl text-sm leading-7 text-nara-ivory/80 sm:text-base sm:leading-8">{copy.cta.body}</p>
+      </div>
+      <div class="flex flex-col gap-3 sm:flex-row lg:col-span-5 lg:justify-end">
+        <a
+          href={copy.cta.primaryHref}
+          class="inline-flex min-h-12 items-center justify-center rounded-full bg-nara-ivory px-7 text-xs font-semibold tracking-wide text-nara-charcoal transition-colors hover:bg-nara-sand"
+        >
+          <span>{copy.cta.primaryLabel}</span>
+          <span class="ml-2.5" aria-hidden="true">↗</span>
+        </a>
+        <a
+          href={copy.cta.secondaryHref}
+          class="inline-flex min-h-12 items-center justify-center rounded-full border border-nara-ivory/35 px-7 text-xs font-semibold tracking-wide text-nara-ivory transition-colors hover:border-nara-ivory hover:bg-nara-ivory/10"
+        >
+          <span>{copy.cta.secondaryLabel}</span>
+          <span class="ml-2.5" aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

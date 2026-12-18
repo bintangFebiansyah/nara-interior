@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1152" height="864" viewBox="0 0 1152 864" fill="none">
+  <defs>
+    <linearGradient id="recWall" x1="0" y1="0" x2="1152" y2="620" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F5F1E9"/>
+      <stop offset="1" stop-color="#E5DACB"/>
+    </linearGradient>
+    <linearGradient id="recFloor" x1="576" y1="600" x2="576" y2="864" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#DED2C1"/>
+      <stop offset="1" stop-color="#C8B6A0"/>
+    </linearGradient>
+    <linearGradient id="recLight" x1="576" y1="90" x2="576" y2="480" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFDF8" stop-opacity=".75"/>
+      <stop offset="1" stop-color="#F5F1E9" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="recWood" x1="250" y1="450" x2="780" y2="640" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#7B5E4D"/>
+      <stop offset="1" stop-color="#5E4537"/>
+    </linearGradient>
+  </defs>
+  <rect width="1152" height="864" fill="url(#recWall)"/>
+  <path d="M0 615L1152 615V864H0V615Z" fill="url(#recFloor)"/>
+  <rect x="86" y="88" width="230" height="527" fill="#87917D" fill-opacity=".28"/>
+  <rect x="336" y="88" width="480" height="527" fill="#EFE7DA"/>
+  <ellipse cx="576" cy="240" rx="220" ry="155" fill="url(#recLight)"/>
+  <rect x="356" y="108" width="440" height="10" fill="#6B5142" fill-opacity=".2"/>
+  <g stroke="#6B5142" stroke-opacity=".18" stroke-width="2">
+    <path d="M120 100V605M142 100V605M164 100V605M186 100V605M208 100V605M230 100V605M252 100V605M274 100V605"/>
+  </g>
+  <rect x="880" y="108" width="186" height="440" fill="#DCE2D6" fill-opacity=".65" stroke="#F5F1E9" stroke-width="10"/>
+  <path d="M973 108V548M880 328H1066" stroke="#F5F1E9" stroke-width="8"/>
+  <rect x="275" y="455" width="540" height="170" rx="18" fill="url(#recWood)"/>
+  <rect x="295" y="440" width="500" height="26" rx="6" fill="#E3D7C6"/>
+  <g stroke="#4E382C" stroke-opacity=".38" stroke-width="2">
+    <path d="M305 470V620M321 470V620M337 470V620M353 470V620M369 470V620M385 470V620M401 470V620M417 470V620M433 470V620M449 470V620M465 470V620M481 470V620M497 470V620M513 470V620M529 470V620M545 470V620M561 470V620M577 470V620M593 470V620M609 470V620M625 470V620M641 470V620M657 470V620M673 470V620M689 470V620M705 470V620M721 470V620M737 470V620M753 470V620M769 470V620M785 470V620"/>
+  </g>
+  <rect x="835" y="555" width="235" height="62" rx="12" fill="#E6DDD0"/>
+  <path d="M862 617V655M1042 617V655" stroke="#6B5142" stroke-width="10" stroke-linecap="round"/>
+  <ellipse cx="165" cy="642" rx="68" ry="18" fill="#6B5142" fill-opacity=".14"/>
+  <path d="M126 575H204L194 642H136L126 575Z" fill="#C4B5A3"/>
+  <path d="M165 575C145 520 130 465 148 415M165 575C175 510 198 468 214 428M165 575C160 505 162 455 167 405" stroke="#78836E" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="145" cy="432" r="22" fill="#87917D" fill-opacity=".65"/>
+  <circle cx="176" cy="410" r="26" fill="#87917D" fill-opacity=".75"/>
+  <circle cx="204" cy="445" r="20" fill="#87917D" fill-opacity=".6"/>
+  <ellipse cx="545" cy="672" rx="340" ry="34" fill="#6B5142" fill-opacity=".08"/>
+  <path d="M0 780H1152" stroke="#6B5142" stroke-opacity=".12" stroke-width="2"/>
+</svg>

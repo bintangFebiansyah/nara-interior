@@ -145,7 +145,7 @@ export const homepageContent: Record<SiteLanguage, HomepageCopy> = {
       },
       viewAllLabel: 'Jelajahi Portofolio Konsep',
       viewAllHref: '/projects/',
-      cardCtaLabel: 'Lihat di Daftar Portofolio',
+      cardCtaLabel: 'Lihat Studi Konsep',
     },
     whyNara: {
       eyebrow: 'MENGAPA NARA',
@@ -284,7 +284,7 @@ export const homepageContent: Record<SiteLanguage, HomepageCopy> = {
       },
       viewAllLabel: 'View Concept Portfolio',
       viewAllHref: '/en/projects/',
-      cardCtaLabel: 'View in Portfolio',
+      cardCtaLabel: 'View Concept Study',
     },
     whyNara: {
       eyebrow: 'WHY NARA',
