@@ -51,6 +51,10 @@ a {
   outline-offset: 4px;
 }
 
+.bg-nara-charcoal :focus-visible {
+  outline-color: var(--color-nara-ivory);
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -60,4 +64,8 @@ a {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+.nara-hairline {
+  border-color: rgb(107 81 66 / 0.14);
 }

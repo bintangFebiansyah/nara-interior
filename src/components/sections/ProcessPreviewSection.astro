@@ -1,0 +1,38 @@
+---
+import SectionHeading from '@/components/ui/SectionHeading.astro';
+import type { HomepageCopy } from '@/data/homepage';
+
+interface Props {
+  copy: HomepageCopy['process'];
+}
+
+const { copy } = Astro.props;
+---
+<section class="border-t border-nara-walnut/12 bg-nara-ivory py-16 sm:py-20 lg:py-28">
+  <div class="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
+    <div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+      <SectionHeading eyebrow={copy.eyebrow} heading={copy.heading} intro={copy.intro} maxWidth="wide" />
+      <a
+        href={copy.ctaHref}
+        class="inline-flex min-h-11 shrink-0 items-center gap-3 self-start border-b border-nara-walnut/40 pb-1 text-xs font-semibold uppercase tracking-[0.16em] text-nara-walnut transition-colors hover:border-nara-charcoal hover:text-nara-charcoal lg:self-auto"
+      >
+        <span>{copy.ctaLabel}</span>
+        <span aria-hidden="true">→</span>
+      </a>
+    </div>
+
+    <ol class="mt-12 grid gap-8 md:grid-cols-2 lg:mt-16 lg:grid-cols-5 lg:gap-7">
+      {copy.stages.map((stage) => (
+        <li class="border-l border-nara-walnut/25 pl-5 lg:border-l-0 lg:border-t lg:pl-0 lg:pt-6">
+          <span class="font-display text-2xl text-nara-walnut">{stage.step}</span>
+          <h3 class="mt-3 font-display text-[1.45rem] leading-snug font-normal text-nara-charcoal">
+            {stage.title}
+          </h3>
+          <p class="mt-2.5 text-sm leading-6 text-nara-charcoal/78">
+            {stage.description}
+          </p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

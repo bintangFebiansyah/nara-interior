@@ -1,0 +1,58 @@
+---
+import SectionHeading from '@/components/ui/SectionHeading.astro';
+import type { HomepageCopy } from '@/data/homepage';
+import type { SiteLanguage } from '@/data/navigation';
+import { services } from '@/data/services';
+
+interface Props {
+  lang: SiteLanguage;
+  copy: HomepageCopy['services'];
+}
+
+const { lang, copy } = Astro.props;
+---
+<section class="border-t border-nara-walnut/12 bg-[#EFE9DF] py-16 sm:py-20 lg:py-28">
+  <div class="mx-auto grid max-w-[1440px] gap-12 px-5 sm:px-8 lg:grid-cols-12 lg:gap-12 lg:px-12">
+    <div class="lg:col-span-4 lg:sticky lg:top-28 lg:self-start">
+      <SectionHeading eyebrow={copy.eyebrow} heading={copy.heading} intro={copy.intro} maxWidth="narrow" />
+      <a
+        href={copy.ctaHref}
+        class="mt-8 inline-flex min-h-11 items-center justify-center rounded-full border border-nara-walnut/35 bg-nara-ivory/75 px-6 text-xs font-semibold tracking-wide text-nara-walnut transition-colors hover:bg-nara-walnut hover:text-nara-ivory"
+      >
+        <span>{copy.ctaLabel}</span>
+        <span class="ml-2.5" aria-hidden="true">↗</span>
+      </a>
+    </div>
+
+    <div class="lg:col-span-7 lg:col-start-6">
+      <ol class="divide-y divide-nara-walnut/15 border-y border-nara-walnut/15">
+        {services.map((service) => (
+          <li class="group py-6 sm:py-7">
+            <a
+              href={copy.ctaHref}
+              class="grid gap-3 transition-transform duration-300 sm:grid-cols-[3.25rem_1fr_auto] sm:items-start sm:gap-5 group-hover:translate-x-1"
+            >
+              <span class="font-display text-2xl leading-none text-nara-walnut/80">{service.number}</span>
+              <div>
+                <div class="flex flex-wrap items-center gap-2.5">
+                  <h3 class="font-display text-2xl leading-snug font-normal text-nara-charcoal transition-colors group-hover:text-nara-walnut sm:text-[1.75rem]">
+                    {service.title[lang]}
+                  </h3>
+                  <span class="rounded-full border border-nara-sage/45 bg-nara-sage/15 px-2.5 py-0.5 text-[0.65rem] font-semibold uppercase tracking-[0.14em] text-nara-charcoal/80">
+                    {service.audience[lang]}
+                  </span>
+                </div>
+                <p class="mt-2.5 text-sm leading-7 text-nara-charcoal/78">
+                  {service.summary[lang]}
+                </p>
+              </div>
+              <span class="hidden pt-1 text-sm text-nara-walnut/70 transition-transform duration-300 group-hover:translate-x-1 sm:inline-block" aria-hidden="true">
+                →
+              </span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</section>

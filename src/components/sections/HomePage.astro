@@ -1,0 +1,28 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import HeroSection from '@/components/sections/HeroSection.astro';
+import AboutPreviewSection from '@/components/sections/AboutPreviewSection.astro';
+import ServicesOverviewSection from '@/components/sections/ServicesOverviewSection.astro';
+import FeaturedProjectsSection from '@/components/sections/FeaturedProjectsSection.astro';
+import WhyNaraSection from '@/components/sections/WhyNaraSection.astro';
+import ProcessPreviewSection from '@/components/sections/ProcessPreviewSection.astro';
+import ConsultationCtaSection from '@/components/sections/ConsultationCtaSection.astro';
+import { homepageContent } from '@/data/homepage';
+import type { SiteLanguage } from '@/data/navigation';
+
+interface Props {
+  lang: SiteLanguage;
+}
+
+const { lang } = Astro.props;
+const copy = homepageContent[lang];
+---
+<BaseLayout lang={lang} title={copy.meta.title} description={copy.meta.description}>
+  <HeroSection copy={copy.hero} />
+  <AboutPreviewSection copy={copy.about} />
+  <ServicesOverviewSection lang={lang} copy={copy.services} />
+  <FeaturedProjectsSection lang={lang} copy={copy.projects} />
+  <WhyNaraSection copy={copy.whyNara} />
+  <ProcessPreviewSection copy={copy.process} />
+  <ConsultationCtaSection copy={copy.consultationCta} />
+</BaseLayout>

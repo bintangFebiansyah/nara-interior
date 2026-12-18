@@ -9,45 +9,87 @@ interface Props {
 }
 
 const { lang, currentPath } = Astro.props;
+const normalizePath = (path: string) => (path === '/' ? '/' : `${path.replace(/\/+$/, '')}/`);
+const normalizedCurrent = normalizePath(currentPath);
+
 const navItems = navigation[lang];
 const homePath = lang === 'id' ? '/' : '/en/';
-const oppositeLanguage: SiteLanguage = lang === 'id' ? 'en' : 'id';
-const oppositeLanguageLabel = lang === 'id' ? 'EN' : 'ID';
-const oppositeLanguagePath = getEquivalentLanguagePath(currentPath, oppositeLanguage);
+const contactPath = lang === 'id' ? '/contact/' : '/en/contact/';
+const idPath = getEquivalentLanguagePath(normalizedCurrent, 'id');
+const enPath = getEquivalentLanguagePath(normalizedCurrent, 'en');
 const consultationLabel = lang === 'id' ? 'Konsultasikan Proyek' : 'Discuss Your Project';
 ---
-<header class="sticky top-0 z-40 border-b border-nara-walnut/10 bg-nara-ivory/95 backdrop-blur-md">
-  <div class="mx-auto flex min-h-20 max-w-[1440px] items-center justify-between px-5 sm:px-8 lg:px-12">
-    <a href={homePath} class="group inline-flex flex-col leading-none" aria-label={brand.fullName}>
-      <span class="font-display text-[2rem] font-medium tracking-[0.08em] text-nara-walnut transition-colors group-hover:text-nara-charcoal">{brand.name}</span>
-      <span class="mt-1 font-sans text-[0.55rem] font-semibold tracking-[0.27em] text-nara-walnut/80">{brand.descriptor}</span>
+<header class="sticky top-0 z-40 border-b border-nara-walnut/12 bg-nara-ivory/95 backdrop-blur-md">
+  <div class="mx-auto flex min-h-20 max-w-[1440px] items-center justify-between gap-4 px-5 sm:px-8 lg:px-12">
+    <a href={homePath} class="group inline-flex shrink-0 flex-col py-1 leading-none" aria-label={brand.fullName}>
+      <span class="font-display text-[1.85rem] font-medium tracking-[0.08em] text-nara-walnut transition-colors group-hover:text-nara-charcoal sm:text-[2rem]">{brand.name}</span>
+      <span class="mt-1 font-sans text-[0.55rem] font-semibold tracking-[0.27em] text-nara-walnut/85">{brand.descriptor}</span>
     </a>
 
-    <nav class="hidden items-center gap-7 xl:flex" aria-label={lang === 'id' ? 'Navigasi utama' : 'Primary navigation'}>
-      {navItems.map((item) => (
-        <a
-          href={item.path}
-          aria-current={currentPath === item.path ? 'page' : undefined}
-          class:list={[
-            'text-[0.78rem] font-medium tracking-wide transition-colors hover:text-nara-walnut',
-            currentPath === item.path ? 'text-nara-walnut' : 'text-nara-charcoal/75',
-          ]}
-        >
-          {item.label}
-        </a>
-      ))}
+    <nav class="hidden items-center gap-5 lg:flex xl:gap-7" aria-label={lang === 'id' ? 'Navigasi utama' : 'Primary navigation'}>
+      {navItems.map((item) => {
+        const isActive = normalizedCurrent === normalizePath(item.path);
+        return (
+          <a
+            href={item.path}
+            aria-current={isActive ? 'page' : undefined}
+            class:list={[
+              'relative whitespace-nowrap py-2 text-[0.8rem] font-medium tracking-wide transition-colors hover:text-nara-walnut',
+              isActive ? 'text-nara-walnut' : 'text-nara-charcoal/80',
+            ]}
+          >
+            {item.label}
+            {isActive && (
+              <span class="absolute inset-x-0 bottom-0.5 h-px bg-nara-walnut" aria-hidden="true"></span>
+            )}
+          </a>
+        );
+      })}
     </nav>
 
-    <div class="hidden items-center gap-5 xl:flex">
-      <a href={oppositeLanguagePath} class="text-xs font-semibold tracking-[0.12em] text-nara-charcoal/70 transition-colors hover:text-nara-walnut" aria-label={lang === 'id' ? 'Switch to English' : 'Ganti ke Bahasa Indonesia'}>{oppositeLanguageLabel}</a>
-      <a href={lang === 'id' ? '/contact/' : '/en/contact/'} class="rounded-full bg-nara-walnut px-5 py-3 text-xs font-semibold text-white transition-colors hover:bg-nara-charcoal">{consultationLabel}</a>
+    <div class="hidden shrink-0 items-center gap-4 lg:flex xl:gap-5">
+      <div class="inline-flex items-center gap-1.5 text-[0.72rem] font-semibold tracking-[0.14em]" role="group" aria-label={lang === 'id' ? 'Pilihan bahasa' : 'Language selection'}>
+        <a
+          href={idPath}
+          aria-current={lang === 'id' ? 'true' : undefined}
+          class:list={[
+            'px-1.5 py-1 transition-colors',
+            lang === 'id' ? 'text-nara-walnut underline decoration-nara-walnut/50 underline-offset-4' : 'text-nara-charcoal/60 hover:text-nara-walnut',
+          ]}
+        >
+          ID
+        </a>
+        <span class="text-nara-walnut/30" aria-hidden="true">|</span>
+        <a
+          href={enPath}
+          aria-current={lang === 'en' ? 'true' : undefined}
+          class:list={[
+            'px-1.5 py-1 transition-colors',
+            lang === 'en' ? 'text-nara-walnut underline decoration-nara-walnut/50 underline-offset-4' : 'text-nara-charcoal/60 hover:text-nara-walnut',
+          ]}
+        >
+          EN
+        </a>
+      </div>
+      <a
+        href={contactPath}
+        class="inline-flex min-h-10 items-center whitespace-nowrap rounded-full bg-nara-walnut px-5 py-2.5 text-xs font-semibold tracking-wide text-nara-ivory transition-colors hover:bg-nara-charcoal"
+      >
+        {consultationLabel}
+      </a>
     </div>
 
-    <div class="flex items-center gap-4 xl:hidden">
-      <a href={oppositeLanguagePath} class="text-xs font-semibold tracking-[0.12em] text-nara-walnut" aria-label={lang === 'id' ? 'Switch to English' : 'Ganti ke Bahasa Indonesia'}>{oppositeLanguageLabel}</a>
+    <div class="flex items-center gap-3 lg:hidden">
+      <a
+        href={lang === 'id' ? enPath : idPath}
+        class="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full px-2 text-xs font-semibold tracking-[0.14em] text-nara-walnut transition-colors hover:bg-nara-sand/30"
+        aria-label={lang === 'id' ? 'Switch to English' : 'Ganti ke Bahasa Indonesia'}
+      >
+        {lang === 'id' ? 'EN' : 'ID'}
+      </a>
       <button
         type="button"
-        class="inline-flex size-10 items-center justify-center rounded-full border border-nara-walnut/25 text-nara-charcoal"
+        class="inline-flex size-11 items-center justify-center rounded-full border border-nara-walnut/25 text-nara-charcoal transition-colors hover:border-nara-walnut hover:bg-nara-sand/25"
         aria-label={lang === 'id' ? 'Buka menu navigasi' : 'Open navigation menu'}
         aria-expanded="false"
         aria-controls="mobile-navigation"
@@ -63,12 +105,62 @@ const consultationLabel = lang === 'id' ? 'Konsultasikan Proyek' : 'Discuss Your
     </div>
   </div>
 
-  <nav id="mobile-navigation" data-mobile-menu hidden class="border-t border-nara-walnut/10 bg-nara-ivory px-5 pb-6 pt-3 xl:hidden" aria-label={lang === 'id' ? 'Navigasi seluler' : 'Mobile navigation'}>
+  <nav
+    id="mobile-navigation"
+    data-mobile-menu
+    hidden
+    class="border-t border-nara-walnut/12 bg-nara-ivory px-5 pb-7 pt-3 shadow-sm lg:hidden"
+    aria-label={lang === 'id' ? 'Navigasi seluler' : 'Mobile navigation'}
+  >
     <div class="mx-auto flex max-w-[1440px] flex-col">
-      {navItems.map((item) => (
-        <a href={item.path} aria-current={currentPath === item.path ? 'page' : undefined} class="border-b border-nara-walnut/10 py-3 text-sm font-medium text-nara-charcoal">{item.label}</a>
-      ))}
-      <a href={lang === 'id' ? '/contact/' : '/en/contact/'} class="mt-5 inline-flex justify-center rounded-full bg-nara-walnut px-5 py-3 text-sm font-semibold text-white">{consultationLabel}</a>
+      {navItems.map((item) => {
+        const isActive = normalizedCurrent === normalizePath(item.path);
+        return (
+          <a
+            href={item.path}
+            aria-current={isActive ? 'page' : undefined}
+            class:list={[
+              'flex min-h-12 items-center justify-between border-b border-nara-walnut/10 py-3 text-sm font-medium transition-colors',
+              isActive ? 'text-nara-walnut' : 'text-nara-charcoal hover:text-nara-walnut',
+            ]}
+          >
+            <span>{item.label}</span>
+            {isActive && <span class="size-1.5 rounded-full bg-nara-walnut" aria-hidden="true"></span>}
+          </a>
+        );
+      })}
+      <div class="mt-4 flex items-center justify-between border-b border-nara-walnut/10 pb-4 text-xs">
+        <span class="font-medium text-nara-charcoal/70">{lang === 'id' ? 'Bahasa' : 'Language'}</span>
+        <div class="inline-flex items-center gap-2 font-semibold tracking-[0.14em]">
+          <a
+            href={idPath}
+            aria-current={lang === 'id' ? 'true' : undefined}
+            class:list={[
+              'inline-flex min-h-9 items-center px-2',
+              lang === 'id' ? 'text-nara-walnut underline underline-offset-4' : 'text-nara-charcoal/65',
+            ]}
+          >
+            ID
+          </a>
+          <span class="text-nara-walnut/30" aria-hidden="true">|</span>
+          <a
+            href={enPath}
+            aria-current={lang === 'en' ? 'true' : undefined}
+            class:list={[
+              'inline-flex min-h-9 items-center px-2',
+              lang === 'en' ? 'text-nara-walnut underline underline-offset-4' : 'text-nara-charcoal/65',
+            ]}
+          >
+            EN
+          </a>
+        </div>
+      </div>
+      <a
+        href={contactPath}
+        class="mt-5 inline-flex min-h-12 items-center justify-center rounded-full bg-nara-walnut px-5 py-3 text-sm font-semibold text-nara-ivory transition-colors hover:bg-nara-charcoal"
+      >
+        {consultationLabel}
+      </a>
     </div>
   </nav>
 </header>
@@ -78,13 +170,28 @@ const consultationLabel = lang === 'id' ? 'Konsultasikan Proyek' : 'Discuss Your
   const mobileMenu = document.querySelector<HTMLElement>('[data-mobile-menu]');
   const openIcon = document.querySelector<SVGElement>('[data-menu-icon-open]');
   const closeIcon = document.querySelector<SVGElement>('[data-menu-icon-close]');
+  const isIndonesian = document.documentElement.lang === 'id';
 
-  function setMenuOpen(isOpen: boolean) {
+  function setMenuOpen(isOpen: boolean, restoreFocus = false) {
     if (!menuToggle || !mobileMenu) return;
     menuToggle.setAttribute('aria-expanded', String(isOpen));
+    menuToggle.setAttribute(
+      'aria-label',
+      isOpen
+        ? isIndonesian
+          ? 'Tutup menu navigasi'
+          : 'Close navigation menu'
+        : isIndonesian
+          ? 'Buka menu navigasi'
+          : 'Open navigation menu',
+    );
     mobileMenu.hidden = !isOpen;
     openIcon?.classList.toggle('hidden', isOpen);
     closeIcon?.classList.toggle('hidden', !isOpen);
+
+    if (!isOpen && restoreFocus) {
+      menuToggle.focus();
+    }
   }
 
   menuToggle?.addEventListener('click', () => {
@@ -97,6 +204,9 @@ const consultationLabel = lang === 'id' ? 'Konsultasikan Proyek' : 'Discuss Your
   });
 
   document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape') setMenuOpen(false);
+    if (event.key === 'Escape' && menuToggle?.getAttribute('aria-expanded') === 'true') {
+      const focusInsideMenu = mobileMenu?.contains(document.activeElement) ?? false;
+      setMenuOpen(false, focusInsideMenu);
+    }
   });
 </script>

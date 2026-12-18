@@ -1,0 +1,72 @@
+---
+import type { HomepageCopy } from '@/data/homepage';
+
+interface Props {
+  copy: HomepageCopy['hero'];
+}
+
+const { copy } = Astro.props;
+---
+<section class="relative isolate overflow-hidden bg-nara-ivory md:flex md:min-h-[min(820px,calc(100svh-5rem))] md:items-end">
+  <div class="relative aspect-[16/10] w-full overflow-hidden bg-nara-sand md:absolute md:inset-0 md:-z-20 md:aspect-auto md:h-full">
+    <img
+      src="/images/hero-japandi-concept.jpg"
+      alt={copy.imageAlt}
+      width="1344"
+      height="756"
+      loading="eager"
+      fetchpriority="high"
+      decoding="async"
+      class="h-full w-full object-cover object-center"
+    />
+    <div
+      class="pointer-events-none absolute inset-0 bg-gradient-to-t from-nara-ivory via-nara-ivory/15 to-transparent md:bg-gradient-to-r md:from-nara-ivory/95 md:via-nara-ivory/78 md:to-nara-ivory/10"
+      aria-hidden="true"
+    ></div>
+    <div
+      class="pointer-events-none hidden md:absolute md:inset-0 md:block md:bg-gradient-to-t md:from-nara-ivory/50 md:via-transparent md:to-transparent"
+      aria-hidden="true"
+    ></div>
+    <p class="absolute bottom-3 right-4 rounded-full bg-nara-ivory/85 px-3 py-1 text-[0.62rem] font-medium tracking-[0.14em] text-nara-charcoal/80 backdrop-blur-sm md:hidden">
+      CONCEPT VISUALIZATION
+    </p>
+  </div>
+
+  <div class="relative z-10 mx-auto w-full max-w-[1440px] px-5 pb-14 pt-4 sm:px-8 md:pb-20 md:pt-24 lg:px-12 lg:pb-24">
+    <div class="max-w-2xl xl:max-w-3xl">
+      <p class="text-[0.68rem] font-semibold uppercase tracking-[0.24em] text-nara-walnut">{copy.eyebrow}</p>
+      <h1 class="mt-4 font-display text-[clamp(2.5rem,7.2vw,6.4rem)] leading-[0.95] font-normal tracking-[-0.03em] text-nara-charcoal md:mt-6">
+        {copy.headlineLine1}<br />{copy.headlineLine2}
+      </h1>
+      <p class="mt-5 max-w-xl text-sm leading-7 text-nara-charcoal/82 sm:text-base sm:leading-8 md:mt-7">
+        {copy.subheadline}
+      </p>
+      <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center md:mt-9">
+        <a
+          href={copy.primaryHref}
+          class="inline-flex min-h-12 items-center justify-center rounded-full bg-nara-walnut px-7 text-xs font-semibold tracking-wide text-nara-ivory transition-colors hover:bg-nara-charcoal"
+        >
+          <span>{copy.primaryCta}</span>
+          <span class="ml-3" aria-hidden="true">↗</span>
+        </a>
+        <a
+          href={copy.secondaryHref}
+          class="inline-flex min-h-12 items-center justify-center rounded-full border border-nara-walnut/40 bg-nara-ivory/75 px-7 text-xs font-semibold tracking-wide text-nara-walnut backdrop-blur-sm transition-colors hover:border-nara-walnut hover:bg-nara-ivory"
+        >
+          <span>{copy.secondaryCta}</span>
+          <span class="ml-3" aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-nara-walnut/15 pt-4 md:mt-14">
+      <p class="text-[0.65rem] font-semibold tracking-[0.22em] text-nara-charcoal/70">{copy.scopeLine}</p>
+      <p class="hidden text-[0.68rem] tracking-wide text-nara-charcoal/70 md:block">{copy.conceptCaption}</p>
+    </div>
+  </div>
+
+  <div class="pointer-events-none absolute right-5 top-7 hidden text-right text-[0.6rem] font-semibold tracking-[0.2em] text-nara-charcoal/70 md:block lg:right-12">
+    <p>THOUGHTFUL SPACES</p>
+    <p class="mt-1">FOR LIVING &amp; WORKING</p>
+  </div>
+</section>

@@ -1,0 +1,44 @@
+---
+import { brand } from '@/data/brand';
+import type { HomepageCopy } from '@/data/homepage';
+
+interface Props {
+  copy: HomepageCopy['consultationCta'];
+}
+
+const { copy } = Astro.props;
+---
+<section class="bg-nara-charcoal py-16 text-nara-ivory sm:py-20 lg:py-24">
+  <div class="mx-auto grid max-w-[1440px] gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:items-end lg:px-12">
+    <div class="lg:col-span-7">
+      <p class="text-[0.68rem] font-semibold uppercase tracking-[0.22em] text-nara-sand">{copy.eyebrow}</p>
+      <h2 class="mt-4 font-display text-[clamp(2.2rem,4.2vw,3.75rem)] leading-[1.06] font-normal tracking-[-0.02em] text-nara-ivory">
+        {copy.heading}
+      </h2>
+      <p class="mt-5 max-w-2xl text-sm leading-7 text-nara-ivory/80 sm:text-base sm:leading-8">
+        {copy.body}
+      </p>
+    </div>
+
+    <div class="lg:col-span-4 lg:col-start-9">
+      <p class="text-xs tracking-[0.14em] text-nara-sand/90">{brand.tagline}</p>
+      <div class="mt-6 flex flex-col gap-3 sm:flex-row lg:flex-col xl:flex-row">
+        <a
+          href={copy.primaryHref}
+          class="inline-flex min-h-12 items-center justify-center rounded-full bg-nara-ivory px-7 text-xs font-semibold tracking-wide text-nara-charcoal transition-colors hover:bg-nara-sand"
+        >
+          <span>{copy.primaryLabel}</span>
+          <span class="ml-3" aria-hidden="true">↗</span>
+        </a>
+        <a
+          href={copy.secondaryHref}
+          class="inline-flex min-h-12 items-center justify-center rounded-full border border-nara-ivory/35 px-7 text-xs font-semibold tracking-wide text-nara-ivory transition-colors hover:border-nara-ivory hover:bg-nara-ivory/10"
+        >
+          <span>{copy.secondaryLabel}</span>
+          <span class="ml-3" aria-hidden="true">↗</span>
+        </a>
+      </div>
+      <p class="mt-4 text-xs leading-6 text-nara-ivory/70">{copy.note}</p>
+    </div>
+  </div>
+</section>

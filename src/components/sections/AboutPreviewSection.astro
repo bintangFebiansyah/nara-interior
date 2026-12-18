@@ -1,0 +1,42 @@
+---
+import SectionHeading from '@/components/ui/SectionHeading.astro';
+import type { HomepageCopy } from '@/data/homepage';
+
+interface Props {
+  copy: HomepageCopy['about'];
+}
+
+const { copy } = Astro.props;
+---
+<section class="border-t border-nara-walnut/12 bg-nara-ivory py-16 sm:py-20 lg:py-28">
+  <div class="mx-auto grid max-w-[1440px] gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:gap-12 lg:px-12">
+    <div class="lg:col-span-5">
+      <SectionHeading eyebrow={copy.eyebrow} heading={copy.heading} maxWidth="narrow" />
+      <a
+        href={copy.ctaHref}
+        class="mt-8 inline-flex min-h-11 items-center gap-3 border-b border-nara-walnut/40 pb-1 text-xs font-semibold uppercase tracking-[0.16em] text-nara-walnut transition-colors hover:border-nara-charcoal hover:text-nara-charcoal"
+      >
+        <span>{copy.ctaLabel}</span>
+        <span aria-hidden="true">→</span>
+      </a>
+    </div>
+
+    <div class="lg:col-span-6 lg:col-start-7">
+      <p class="font-display text-2xl leading-[1.3] font-normal text-nara-charcoal sm:text-3xl">
+        {copy.lead}
+      </p>
+      <p class="mt-6 text-sm leading-7 text-nara-charcoal/78 sm:text-base sm:leading-8">
+        {copy.body}
+      </p>
+
+      <div class="mt-10 grid gap-6 border-t border-nara-walnut/15 pt-8 sm:grid-cols-2 sm:gap-8">
+        {copy.highlights.map((item) => (
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-[0.16em] text-nara-walnut">{item.label}</p>
+            <p class="mt-2.5 text-sm leading-6 text-nara-charcoal/78">{item.detail}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

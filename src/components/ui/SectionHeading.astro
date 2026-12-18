@@ -1,0 +1,32 @@
+---
+interface Props {
+  eyebrow: string;
+  heading: string;
+  intro?: string;
+  headingTag?: 'h1' | 'h2' | 'h3';
+  maxWidth?: 'narrow' | 'medium' | 'wide';
+}
+
+const {
+  eyebrow,
+  heading,
+  intro,
+  headingTag = 'h2',
+  maxWidth = 'medium',
+} = Astro.props;
+
+const HeadingTag = headingTag;
+const widthClass =
+  maxWidth === 'narrow' ? 'max-w-xl' : maxWidth === 'wide' ? 'max-w-3xl' : 'max-w-2xl';
+---
+<div class={widthClass}>
+  <p class="text-[0.68rem] font-semibold uppercase tracking-[0.22em] text-nara-walnut">{eyebrow}</p>
+  <HeadingTag class="mt-4 font-display text-[clamp(2rem,3.6vw,3.35rem)] leading-[1.06] font-normal tracking-[-0.02em] text-nara-charcoal">
+    {heading}
+  </HeadingTag>
+  {intro && (
+    <p class="mt-5 text-sm leading-7 text-nara-charcoal/78 sm:text-base sm:leading-8">
+      {intro}
+    </p>
+  )}
+</div>
