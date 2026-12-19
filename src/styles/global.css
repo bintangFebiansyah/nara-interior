@@ -55,6 +55,10 @@ a {
   outline-color: var(--color-nara-ivory);
 }
 
+[aria-invalid="true"] {
+  border-color: #8F3A2B !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import WhatsAppDirectCta from '@/components/ui/WhatsAppDirectCta.astro';
 import type { SiteLanguage } from '@/data/navigation';
 import { projectsPageContent } from '@/data/pages';
 import { projects, type ConceptProject } from '@/data/projects';
@@ -196,20 +197,36 @@ const relatedProjects = projects.filter((item) => item.slug !== project.slug && 
             {copy.labels.similarCtaBody}
           </p>
         </div>
-        <div class="flex flex-col gap-3 sm:flex-row lg:col-span-5 lg:justify-end">
-          <a
-            href={copy.labels.contactHref}
-            class="inline-flex min-h-12 items-center justify-center rounded-full bg-nara-ivory px-7 text-xs font-semibold tracking-wide text-nara-charcoal transition-colors hover:bg-nara-sand"
-          >
-            <span>{copy.labels.similarCtaButton}</span>
-            <span class="ml-2.5" aria-hidden="true">↗</span>
-          </a>
-          <a
-            href={copy.labels.projectsHref}
-            class="inline-flex min-h-12 items-center justify-center rounded-full border border-nara-ivory/35 px-7 text-xs font-semibold tracking-wide text-nara-ivory transition-colors hover:border-nara-ivory hover:bg-nara-ivory/10"
-          >
-            <span>{copy.labels.backToProjects}</span>
-          </a>
+        <div class="flex flex-col gap-3 lg:col-span-5 lg:items-end">
+          <div class="flex flex-col gap-3 sm:flex-row">
+            <a
+              href={copy.labels.contactHref}
+              class="inline-flex min-h-12 items-center justify-center rounded-full bg-nara-ivory px-7 text-xs font-semibold tracking-wide text-nara-charcoal transition-colors hover:bg-nara-sand"
+            >
+              <span>{copy.labels.similarCtaButton}</span>
+              <span class="ml-2.5" aria-hidden="true">↗</span>
+            </a>
+            <a
+              href={copy.labels.projectsHref}
+              class="inline-flex min-h-12 items-center justify-center rounded-full border border-nara-ivory/35 px-7 text-xs font-semibold tracking-wide text-nara-ivory transition-colors hover:border-nara-ivory hover:bg-nara-ivory/10"
+            >
+              <span>{copy.labels.backToProjects}</span>
+            </a>
+          </div>
+          <WhatsAppDirectCta
+            lang={lang}
+            tone="dark"
+            label={lang === 'id' ? 'Tanya Konsep via WhatsApp' : 'Ask via WhatsApp'}
+            unconfiguredNote={
+              lang === 'id'
+                ? 'WhatsApp langsung belum diaktifkan pada demo; gunakan halaman Kontak untuk menyiapkan brief.'
+                : 'Direct WhatsApp is not active in demo mode; use the Contact page to format your brief.'
+            }
+            context={{
+              projectTitle: project.title[lang],
+              conceptLabel: project.statusLabel[lang],
+            }}
+          />
         </div>
       </div>
     </section>

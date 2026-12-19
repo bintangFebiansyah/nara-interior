@@ -110,7 +110,13 @@ export interface ProjectsPageContent {
     all: string;
     residential: string;
     commercial: string;
-    phaseNote: string;
+    helperText: string;
+    emptyTitle: string;
+    emptyBody: string;
+    resetLabel: string;
+    showingAllText: string;
+    showingResidentialText: string;
+    showingCommercialText: string;
   };
   labels: {
     residential: string;
@@ -151,12 +157,12 @@ export interface ContactPageContent {
     heading: string;
     intro: string;
     whatsappTitle: string;
-    whatsappPending: string;
-    whatsappConfigured: string;
+    whatsappDescription: string;
+    whatsappButtonLabel: string;
+    whatsappUnconfiguredNote: string;
+    whatsappNewTabNote: string;
     formTitle: string;
-    formPending: string;
-    formFieldsPreviewLabel: string;
-    formFieldsPreview: string[];
+    formIntro: string;
   };
   configCard: {
     eyebrow: string;
@@ -623,11 +629,17 @@ export const projectsPageContent: Record<SiteLanguage, ProjectsPageContent> = {
         'Catatan integritas: Seluruh karya di halaman ini adalah Concept Project / Concept Visualization untuk demonstrasi portofolio, bukan dokumentasi proyek klien nyata.',
     },
     filters: {
-      label: 'Kategori Portofolio',
-      all: 'Semua (6)',
-      residential: 'Residential (3)',
-      commercial: 'Commercial (3)',
-      phaseNote: 'Filter interaktif client-side akan diaktifkan pada Phase 4; saat ini seluruh 6 konsep ditampilkan lengkap beserta tautan ke halaman detail masing-masing.',
+      label: 'Filter kategori portofolio',
+      all: 'Semua',
+      residential: 'Residential',
+      commercial: 'Commercial',
+      helperText: 'Pilih kategori untuk memfokuskan studi konsep hunian atau ruang komersial.',
+      emptyTitle: 'Belum ada studi konsep pada kategori ini.',
+      emptyBody: 'Gunakan tombol reset di bawah untuk menampilkan kembali seluruh studi konsep NARA.',
+      resetLabel: 'Tampilkan Semua Proyek',
+      showingAllText: 'Menampilkan seluruh studi konsep Residential dan Commercial.',
+      showingResidentialText: 'Menampilkan studi konsep kategori Residential.',
+      showingCommercialText: 'Menampilkan studi konsep kategori Commercial.',
     },
     labels: {
       residential: 'Residential',
@@ -665,11 +677,17 @@ export const projectsPageContent: Record<SiteLanguage, ProjectsPageContent> = {
         'Content integrity note: Every entry on this page is a Concept Project / Concept Visualization created for portfolio demonstration, not completed real-world client work.',
     },
     filters: {
-      label: 'Portfolio Categories',
-      all: 'All (6)',
-      residential: 'Residential (3)',
-      commercial: 'Commercial (3)',
-      phaseNote: 'Client-side category filtering will be activated in Phase 4; all 6 concept studies and their detail pages are available to explore below.',
+      label: 'Filter portfolio categories',
+      all: 'All',
+      residential: 'Residential',
+      commercial: 'Commercial',
+      helperText: 'Filter by category to focus on residential or commercial interior concepts.',
+      emptyTitle: 'No concept studies found in this category.',
+      emptyBody: 'Use the reset action below to show all NARA concept studies again.',
+      resetLabel: 'Show All Projects',
+      showingAllText: 'Showing all Residential and Commercial concept studies.',
+      showingResidentialText: 'Showing Residential category concept studies.',
+      showingCommercialText: 'Showing Commercial category concept studies.',
     },
     labels: {
       residential: 'Residential',
@@ -737,30 +755,25 @@ export const contactPageContent: Record<SiteLanguage, ContactPageContent> = {
     },
     channels: {
       eyebrow: 'JALUR KONSULTASI',
-      heading: 'Kanal konsultasi yang disiapkan untuk tahap peluncuran.',
+      heading: 'Kirim brief konsultasi atau mulai chat langsung via WhatsApp.',
       intro:
-        'Pada arsitektur MVP NARA, website tidak menyimpan data pengunjung di server atau database. Seluruh konsultasi diarahkan langsung ke WhatsApp.',
-      whatsappTitle: 'Tautan Langsung WhatsApp',
-      whatsappPending:
-        'Tombol deep link WhatsApp langsung akan diaktifkan pada Phase 4 setelah nomor resmi NARA dikonfigurasi di environment.',
-      whatsappConfigured:
-        'Nomor WhatsApp terdeteksi pada konfigurasi; tombol tautan interaktif dengan pesan pembuka terformat akan diaktifkan pada Phase 4.',
+        'Website MVP ini bersifat statis dan tidak menyimpan data formulir di server atau database. Seluruh detail Anda disusun menjadi pesan WhatsApp untuk Anda tinjau dan kirim sendiri.',
+      whatsappTitle: 'Chat Langsung WhatsApp',
+      whatsappDescription:
+        'Sudah tahu gambaran singkat ruang Anda? Buka WhatsApp langsung dengan pesan pembuka siap pakai.',
+      whatsappButtonLabel: 'Buka WhatsApp NARA',
+      whatsappUnconfiguredNote:
+        'Kanal WhatsApp langsung belum diaktifkan pada demo ini karena nomor resmi NARA belum dikonfigurasi.',
+      whatsappNewTabNote: 'Membuka aplikasi atau web WhatsApp di tab baru.',
       formTitle: 'Formulir Brief Konsultasi Terstruktur',
-      formPending:
-        'Formulir validasi client-side yang merangkum input menjadi pesan WhatsApp siap kirim akan diaktifkan pada Phase 4 (saat ini sengaja belum menampilkan tombol kirim aktif agar tidak menyesatkan pengunjung).',
-      formFieldsPreviewLabel: 'Detail yang akan dicakup dalam formulir Phase 4:',
-      formFieldsPreview: [
-        'Nama & nomor WhatsApp pengunjung',
-        'Jenis proyek (Residential / Commercial) & layanan',
-        'Jenis ruang, lokasi proyek, & estimasi anggaran opsional',
-        'Ringkasan kebutuhan ruang',
-      ],
+      formIntro:
+        'Isi detail di bawah ini untuk menyusun ringkasan proyek yang rapi sebelum dikirim melalui WhatsApp.',
     },
     configCard: {
       eyebrow: 'STATUS KONFIGURASI KONTAK',
       heading: 'Transparansi demo portofolio konseptual',
       demoNote:
-        'NARA Living & Space merupakan brand konseptual. Kanal di bawah ini berasal dari satu file konfigurasi dan sengaja dibiarkan belum diisi sampai data kontak terverifikasi tersedia.',
+        'NARA Living & Space merupakan brand konseptual. Kanal di bawah ini membaca dari satu konfigurasi terpusat dan tidak menampilkan nomor fiktif sebagai kontak aktif.',
       labels: {
         whatsapp: 'Nomor WhatsApp Resmi',
         email: 'Email Studio',
@@ -769,7 +782,7 @@ export const contactPageContent: Record<SiteLanguage, ContactPageContent> = {
         social: 'Media Sosial',
       },
       unconfiguredValue: 'Belum dikonfigurasi untuk mode demo',
-      configuredWhatsappPrefix: 'Terkonfigurasi (diaktifkan di Phase 4):',
+      configuredWhatsappPrefix: 'Aktif untuk konsultasi WhatsApp:',
     },
     links: {
       projectsLabel: 'Lihat 6 Concept Projects',
@@ -820,30 +833,25 @@ export const contactPageContent: Record<SiteLanguage, ContactPageContent> = {
     },
     channels: {
       eyebrow: 'CONSULTATION PATHWAYS',
-      heading: 'Direct consultation pathways prepared for launch.',
+      heading: 'Send a structured brief or start a direct WhatsApp conversation.',
       intro:
-        'Under NARA’s static MVP architecture, no visitor inquiries are stored in a database or server. Consultations flow directly to WhatsApp.',
-      whatsappTitle: 'Direct WhatsApp Pathway',
-      whatsappPending:
-        'The live WhatsApp deep-link CTA will be activated in Phase 4 once an official WhatsApp number is supplied in environment configuration.',
-      whatsappConfigured:
-        'A WhatsApp number is present in configuration; interactive deep-link generation will be wired up in Phase 4.',
+        'This static MVP website does not store form submissions in a server or database. Your entries are formatted into a WhatsApp message for you to review and send directly.',
+      whatsappTitle: 'Direct WhatsApp Chat',
+      whatsappDescription:
+        'Already have a brief summary in mind? Open WhatsApp directly with a ready-to-send greeting.',
+      whatsappButtonLabel: 'Chat via WhatsApp',
+      whatsappUnconfiguredNote:
+        'Direct WhatsApp chat is not yet enabled on this demo because NARA’s official WhatsApp number is not configured.',
+      whatsappNewTabNote: 'Opens WhatsApp app or web in a new tab.',
       formTitle: 'Structured Consultation Brief Form',
-      formPending:
-        'The client-side validated form that compiles your brief into a formatted WhatsApp message will be activated in Phase 4 (no fake non-functional submit button is rendered here).',
-      formFieldsPreviewLabel: 'Information included in the Phase 4 consultation form:',
-      formFieldsPreview: [
-        'Your name & WhatsApp number',
-        'Project category (Residential / Commercial) & service',
-        'Room type, project location, & optional budget range',
-        'Summary of spatial goals and needs',
-      ],
+      formIntro:
+        'Complete the fields below to format a clear interior brief ready to send via WhatsApp.',
     },
     configCard: {
       eyebrow: 'CONTACT CONFIGURATION STATUS',
       heading: 'Conceptual portfolio transparency',
       demoNote:
-        'NARA Living & Space is a conceptual brand. Contact fields below read from a single configuration source and remain unconfigured until verified business details are added.',
+        'NARA Living & Space is a conceptual brand. Contact fields below read from one centralized configuration source without any active dummy numbers.',
       labels: {
         whatsapp: 'Official WhatsApp Number',
         email: 'Studio Email',
@@ -852,7 +860,7 @@ export const contactPageContent: Record<SiteLanguage, ContactPageContent> = {
         social: 'Social Channels',
       },
       unconfiguredValue: 'Not configured for demo preview',
-      configuredWhatsappPrefix: 'Configured (activated in Phase 4):',
+      configuredWhatsappPrefix: 'Active for WhatsApp consultation:',
     },
     links: {
       projectsLabel: 'Browse 6 Concept Projects',

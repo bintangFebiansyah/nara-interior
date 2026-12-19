@@ -31,38 +31,55 @@ const [leadCommercial, ...otherCommercial] = commercialProjects;
 
       <div
         class="mt-10 flex flex-col gap-4 border-t border-nara-walnut/15 pt-6 sm:flex-row sm:items-center sm:justify-between"
-        data-project-filter-group
+        data-project-filter-root
+        data-status-all={copy.filters.showingAllText}
+        data-status-residential={copy.filters.showingResidentialText}
+        data-status-commercial={copy.filters.showingCommercialText}
       >
-        <div class="flex flex-wrap items-center gap-2.5" role="navigation" aria-label={copy.filters.label}>
-          <a
-            href="#all-projects"
-            data-filter-value="all"
-            class="inline-flex min-h-10 items-center rounded-full bg-nara-walnut px-4 text-xs font-semibold text-nara-ivory transition-colors hover:bg-nara-charcoal"
+        <div class="flex flex-wrap items-center gap-2.5" role="group" aria-label={copy.filters.label}>
+          <button
+            type="button"
+            data-filter-button="all"
+            aria-pressed="true"
+            class="inline-flex min-h-11 cursor-pointer items-center rounded-full border border-nara-walnut bg-nara-walnut px-5 text-xs font-semibold text-nara-ivory transition-colors hover:bg-nara-charcoal hover:border-nara-charcoal active:scale-[0.99]"
           >
             {copy.filters.all}
-          </a>
-          <a
-            href="#residential-projects"
-            data-filter-value="residential"
-            class="inline-flex min-h-10 items-center rounded-full border border-nara-walnut/30 bg-[#F9F6F0] px-4 text-xs font-medium text-nara-charcoal transition-colors hover:border-nara-walnut hover:text-nara-walnut"
+          </button>
+          <button
+            type="button"
+            data-filter-button="residential"
+            aria-pressed="false"
+            class="inline-flex min-h-11 cursor-pointer items-center rounded-full border border-nara-walnut/30 bg-[#F9F6F0] px-5 text-xs font-medium text-nara-charcoal transition-colors hover:border-nara-walnut hover:text-nara-walnut active:scale-[0.99]"
           >
             {copy.filters.residential}
-          </a>
-          <a
-            href="#commercial-projects"
-            data-filter-value="commercial"
-            class="inline-flex min-h-10 items-center rounded-full border border-nara-walnut/30 bg-[#F9F6F0] px-4 text-xs font-medium text-nara-charcoal transition-colors hover:border-nara-walnut hover:text-nara-walnut"
+          </button>
+          <button
+            type="button"
+            data-filter-button="commercial"
+            aria-pressed="false"
+            class="inline-flex min-h-11 cursor-pointer items-center rounded-full border border-nara-walnut/30 bg-[#F9F6F0] px-5 text-xs font-medium text-nara-charcoal transition-colors hover:border-nara-walnut hover:text-nara-walnut active:scale-[0.99]"
           >
             {copy.filters.commercial}
-          </a>
+          </button>
         </div>
-        <p class="max-w-md text-xs leading-5 text-nara-charcoal/68">{copy.filters.phaseNote}</p>
+
+        <p
+          class="text-xs leading-5 text-nara-charcoal/72"
+          data-filter-status
+          aria-live="polite"
+        >
+          {copy.filters.helperText}
+        </p>
       </div>
     </div>
   </section>
 
   <div id="all-projects" data-projects-container>
-    <section id="residential-projects" class="scroll-mt-24 border-t border-nara-walnut/12 bg-[#EFE9DF] py-16 sm:py-20 lg:py-24">
+    <section
+      id="residential-projects"
+      data-project-section="residential"
+      class="scroll-mt-24 border-t border-nara-walnut/12 bg-[#EFE9DF] py-16 sm:py-20 lg:py-24"
+    >
       <div class="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
         <SectionHeading
           eyebrow="01 · RESIDENTIAL"
@@ -102,7 +119,11 @@ const [leadCommercial, ...otherCommercial] = commercialProjects;
       </div>
     </section>
 
-    <section id="commercial-projects" class="scroll-mt-24 border-t border-nara-walnut/12 bg-nara-ivory py-16 sm:py-20 lg:py-24">
+    <section
+      id="commercial-projects"
+      data-project-section="commercial"
+      class="scroll-mt-24 border-t border-nara-walnut/12 bg-nara-ivory py-16 sm:py-20 lg:py-24"
+    >
       <div class="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
         <SectionHeading
           eyebrow="02 · COMMERCIAL"
@@ -142,6 +163,27 @@ const [leadCommercial, ...otherCommercial] = commercialProjects;
         </div>
       </div>
     </section>
+
+    <section
+      data-projects-empty
+      hidden
+      class="border-t border-nara-walnut/12 bg-[#EFE9DF] py-16 sm:py-20"
+      aria-live="polite"
+    >
+      <div class="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
+        <div class="max-w-xl border border-nara-walnut/20 bg-nara-ivory p-8">
+          <h2 class="font-display text-3xl font-normal text-nara-charcoal">{copy.filters.emptyTitle}</h2>
+          <p class="mt-3 text-sm leading-7 text-nara-charcoal/80">{copy.filters.emptyBody}</p>
+          <button
+            type="button"
+            data-filter-reset
+            class="mt-6 inline-flex min-h-11 cursor-pointer items-center rounded-full bg-nara-walnut px-6 text-xs font-semibold tracking-wide text-nara-ivory transition-colors hover:bg-nara-charcoal"
+          >
+            {copy.filters.resetLabel}
+          </button>
+        </div>
+      </div>
+    </section>
   </div>
 
   <section class="bg-nara-charcoal py-16 text-nara-ivory sm:py-20">
@@ -169,3 +211,68 @@ const [leadCommercial, ...otherCommercial] = commercialProjects;
     </div>
   </section>
 </BaseLayout>
+
+<script>
+  const filterRoot = document.querySelector<HTMLElement>('[data-project-filter-root]');
+  const filterButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-filter-button]'));
+  const resetButton = document.querySelector<HTMLButtonElement>('[data-filter-reset]');
+  const statusEl = document.querySelector<HTMLElement>('[data-filter-status]');
+  const projectSections = Array.from(document.querySelectorAll<HTMLElement>('[data-project-section]'));
+  const projectCards = Array.from(document.querySelectorAll<HTMLElement>('[data-project-card]'));
+  const emptyState = document.querySelector<HTMLElement>('[data-projects-empty]');
+
+  const activeButtonClasses = ['bg-nara-walnut', 'border-nara-walnut', 'text-nara-ivory', 'font-semibold'];
+  const inactiveButtonClasses = ['bg-[#F9F6F0]', 'border-nara-walnut/30', 'text-nara-charcoal', 'font-medium'];
+
+  function applyCategoryFilter(category: 'all' | 'residential' | 'commercial') {
+    filterButtons.forEach((btn) => {
+      const isActive = btn.dataset.filterButton === category;
+      btn.setAttribute('aria-pressed', String(isActive));
+      activeButtonClasses.forEach((cls) => btn.classList.toggle(cls, isActive));
+      inactiveButtonClasses.forEach((cls) => btn.classList.toggle(cls, !isActive));
+    });
+
+    let visibleCount = 0;
+
+    projectCards.forEach((card) => {
+      const matches = category === 'all' || card.dataset.category === category;
+      card.hidden = !matches;
+      if (matches) visibleCount += 1;
+    });
+
+    projectSections.forEach((section) => {
+      const sectionCards = Array.from(section.querySelectorAll<HTMLElement>('[data-project-card]'));
+      const hasVisibleCards = sectionCards.some((card) => !card.hidden);
+      section.hidden = !hasVisibleCards;
+    });
+
+    if (emptyState) {
+      emptyState.hidden = visibleCount > 0;
+    }
+
+    if (statusEl && filterRoot) {
+      if (category === 'residential') {
+        statusEl.textContent = filterRoot.dataset.statusResidential ?? '';
+      } else if (category === 'commercial') {
+        statusEl.textContent = filterRoot.dataset.statusCommercial ?? '';
+      } else {
+        statusEl.textContent = filterRoot.dataset.statusAll ?? '';
+      }
+    }
+  }
+
+  filterButtons.forEach((button) => {
+    button.addEventListener('click', () => {
+      const selected = button.dataset.filterButton;
+      if (selected === 'all' || selected === 'residential' || selected === 'commercial') {
+        applyCategoryFilter(selected);
+      }
+    });
+  });
+
+  resetButton?.addEventListener('click', () => {
+    applyCategoryFilter('all');
+    const allButton = filterButtons.find((btn) => btn.dataset.filterButton === 'all');
+    allButton?.focus();
+  });
+</script>

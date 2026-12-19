@@ -1,0 +1,549 @@
+---
+import { contactConfig } from '@/data/contact';
+import type { SiteLanguage } from '@/data/navigation';
+import { services } from '@/data/services';
+
+interface Props {
+  lang: SiteLanguage;
+}
+
+const { lang } = Astro.props;
+
+const copy =
+  lang === 'id'
+    ? {
+        requiredLegend: 'Bidang bertanda * wajib diisi.',
+        privacyNote:
+          'Catatan privasi: Data formulir ini tidak disimpan di website atau server mana pun. Saat dikirim, ringkasan Anda disiapkan ke dalam pesan WhatsApp agar Anda dapat meninjau dan menekan Kirim sendiri.',
+        fields: {
+          nameLabel: 'Nama Lengkap *',
+          namePlaceholder: 'Nama Anda atau nama perwakilan',
+          whatsappLabel: 'Nomor WhatsApp Anda *',
+          whatsappHint: 'Contoh: 0812-3456-7890 atau +62 812 3456 7890',
+          whatsappPlaceholder: '0812...',
+          projectTypeLegend: 'Jenis Proyek *',
+          residentialOption: 'Residential (Hunian)',
+          commercialOption: 'Commercial (Kantor / Usaha)',
+          serviceLabel: 'Layanan yang Dibutuhkan *',
+          servicePlaceholder: 'Pilih layanan interior',
+          roomTypeLabel: 'Jenis Ruang (Opsional)',
+          roomTypePlaceholder: 'Contoh: Ruang keluarga, dapur, ruang rapat',
+          locationLabel: 'Lokasi Proyek *',
+          locationPlaceholder: 'Kota atau area proyek (mis. Jakarta Selatan, Bandung)',
+          budgetLabel: 'Estimasi Anggaran (Opsional)',
+          budgetPlaceholder: 'Opsional — kisaran anggaran yang Anda rencanakan',
+          descriptionLabel: 'Deskripsi Kebutuhan *',
+          descriptionPlaceholder:
+            'Ceritakan fungsi ruang yang diinginkan, kondisi saat ini, atau gaya suasana yang Anda sukai.',
+        },
+        submitLabel: 'Siapkan Pesan WhatsApp',
+        resetLabel: 'Bersihkan Formulir',
+        errorSummaryTitle: 'Mohon periksa kembali isian berikut:',
+        errors: {
+          name: 'Masukkan nama lengkap minimal 2 karakter.',
+          whatsapp: 'Masukkan nomor WhatsApp yang valid (9–15 digit angka).',
+          projectType: 'Pilih jenis proyek: Residential atau Commercial.',
+          service: 'Pilih layanan interior yang paling sesuai.',
+          location: 'Masukkan lokasi atau kota proyek minimal 2 karakter.',
+          description: 'Jelaskan kebutuhan ruang Anda minimal 10 karakter.',
+        },
+        result: {
+          readyTitle: 'Pesan konsultasi siap dikirim melalui WhatsApp',
+          readyBody:
+            'Tab WhatsApp telah disiapkan (atau gunakan tombol di bawah bila diblokir browser). Data Anda belum dikirim otomatis—silakan periksa kembali isi pesan dan tekan Kirim di aplikasi WhatsApp.',
+          openWhatsappButton: 'Buka WhatsApp Sekarang',
+          unconfiguredTitle: 'Pesan telah tervalidasi & disusun (Mode Demo)',
+          unconfiguredBody:
+            'Kanal WhatsApp resmi NARA belum dikonfigurasi pada demo ini sehingga tautan WhatsApp tidak dibuat. Anda tetap dapat meninjau atau menyalin format brief di bawah ini.',
+          previewLabel: 'Pratinjau pesan WhatsApp:',
+          copyButton: 'Salin Pesan',
+          copiedLabel: 'Tersalin',
+        },
+      }
+    : {
+        requiredLegend: 'Fields marked with * are required.',
+        privacyNote:
+          'Privacy note: This form does not save data on the website or any server. Submitting prepares your brief as a WhatsApp message for you to review and press Send directly.',
+        fields: {
+          nameLabel: 'Full Name *',
+          namePlaceholder: 'Your name or contact person',
+          whatsappLabel: 'Your WhatsApp Number *',
+          whatsappHint: 'Example: +62 812 3456 7890 or 0812-3456-7890',
+          whatsappPlaceholder: '+62 812...',
+          projectTypeLegend: 'Project Type *',
+          residentialOption: 'Residential (Home / Apartment)',
+          commercialOption: 'Commercial (Office / Business)',
+          serviceLabel: 'Service Needed *',
+          servicePlaceholder: 'Select an interior service',
+          roomTypeLabel: 'Room Type (Optional)',
+          roomTypePlaceholder: 'e.g. Living & dining, kitchen, meeting suite',
+          locationLabel: 'Project Location *',
+          locationPlaceholder: 'City or district (e.g. South Jakarta, Bandung)',
+          budgetLabel: 'Estimated Budget (Optional)',
+          budgetPlaceholder: 'Optional — approximate comfort budget range',
+          descriptionLabel: 'Project Brief *',
+          descriptionPlaceholder:
+            'Share the rooms involved, current site condition, or the atmosphere you have in mind.',
+        },
+        submitLabel: 'Prepare WhatsApp Message',
+        resetLabel: 'Clear Form',
+        errorSummaryTitle: 'Please review the following fields:',
+        errors: {
+          name: 'Please enter your name (at least 2 characters).',
+          whatsapp: 'Please enter a valid WhatsApp number (9–15 digits).',
+          projectType: 'Please select a project type: Residential or Commercial.',
+          service: 'Please select the interior service you need.',
+          location: 'Please enter the project city or area (at least 2 characters).',
+          description: 'Please describe your spatial needs (at least 10 characters).',
+        },
+        result: {
+          readyTitle: 'Your consultation message is ready in WhatsApp',
+          readyBody:
+            'WhatsApp has been opened with your formatted brief (or use the link below if your browser blocked the new tab). Your message is not sent automatically—please review and tap Send inside WhatsApp.',
+          openWhatsappButton: 'Open WhatsApp Now',
+          unconfiguredTitle: 'Brief validated & formatted (Demo Mode)',
+          unconfiguredBody:
+            'NARA’s official WhatsApp number is not configured in this demo, so no live WhatsApp link is generated. You can still review or copy your formatted brief below.',
+          previewLabel: 'Formatted WhatsApp message preview:',
+          copyButton: 'Copy Message',
+          copiedLabel: 'Copied',
+        },
+      };
+
+const formMessagesJson = JSON.stringify({
+  errorSummaryTitle: copy.errorSummaryTitle,
+  errors: copy.errors,
+  result: copy.result,
+});
+---
+<div
+  data-consultation-form-root
+  data-lang={lang}
+  data-wa-number={contactConfig.whatsappNumber ?? ''}
+  data-messages={formMessagesJson}
+  class="border border-nara-walnut/20 bg-[#F9F6F0] p-6 sm:p-8 lg:p-10"
+>
+  <p class="text-xs font-medium text-nara-charcoal/72">{copy.requiredLegend}</p>
+
+  <div
+    data-form-error-summary
+    hidden
+    tabindex="-1"
+    role="alert"
+    aria-live="polite"
+    class="mt-5 border border-[#8F3A2B]/40 bg-[#FDF5F3] p-4 text-sm text-[#6B251A]"
+  >
+    <p class="font-semibold" data-error-summary-title></p>
+    <ul class="mt-2 list-disc space-y-1 pl-5 text-xs leading-5" data-error-summary-list></ul>
+  </div>
+
+  <form data-consultation-form novalidate class="mt-6 space-y-6">
+    <div class="grid gap-6 sm:grid-cols-2">
+      <div>
+        <label for="nara-name" class="block text-xs font-semibold uppercase tracking-[0.12em] text-nara-walnut">
+          {copy.fields.nameLabel}
+        </label>
+        <input
+          id="nara-name"
+          name="name"
+          type="text"
+          autocomplete="name"
+          required
+          placeholder={copy.fields.namePlaceholder}
+          aria-describedby="nara-name-error"
+          class="mt-2 block w-full border border-nara-walnut/30 bg-nara-ivory px-3.5 py-3 text-sm text-nara-charcoal placeholder:text-nara-charcoal/45 focus:border-nara-walnut focus:outline-none"
+        />
+        <p id="nara-name-error" data-field-error="name" class="mt-1.5 hidden text-xs text-[#7D2B1E]"></p>
+      </div>
+
+      <div>
+        <label for="nara-whatsapp" class="block text-xs font-semibold uppercase tracking-[0.12em] text-nara-walnut">
+          {copy.fields.whatsappLabel}
+        </label>
+        <input
+          id="nara-whatsapp"
+          name="whatsapp"
+          type="tel"
+          autocomplete="tel"
+          required
+          placeholder={copy.fields.whatsappPlaceholder}
+          aria-describedby="nara-whatsapp-hint nara-whatsapp-error"
+          class="mt-2 block w-full border border-nara-walnut/30 bg-nara-ivory px-3.5 py-3 text-sm text-nara-charcoal placeholder:text-nara-charcoal/45 focus:border-nara-walnut focus:outline-none"
+        />
+        <p id="nara-whatsapp-hint" class="mt-1.5 text-[0.72rem] text-nara-charcoal/65">{copy.fields.whatsappHint}</p>
+        <p id="nara-whatsapp-error" data-field-error="whatsapp" class="mt-1 hidden text-xs text-[#7D2B1E]"></p>
+      </div>
+    </div>
+
+    <fieldset class="border-t border-nara-walnut/15 pt-5" aria-describedby="nara-project-type-error">
+      <legend class="text-xs font-semibold uppercase tracking-[0.12em] text-nara-walnut">
+        {copy.fields.projectTypeLegend}
+      </legend>
+      <div class="mt-3 grid gap-3 sm:grid-cols-2">
+        <label class="flex min-h-12 cursor-pointer items-center gap-3 border border-nara-walnut/25 bg-nara-ivory px-4 py-3 text-sm text-nara-charcoal transition-colors hover:border-nara-walnut has-[:checked]:border-nara-walnut has-[:checked]:bg-nara-sand/30">
+          <input
+            type="radio"
+            name="projectType"
+            value="Residential"
+            required
+            class="size-4 accent-nara-walnut"
+          />
+          <span>{copy.fields.residentialOption}</span>
+        </label>
+        <label class="flex min-h-12 cursor-pointer items-center gap-3 border border-nara-walnut/25 bg-nara-ivory px-4 py-3 text-sm text-nara-charcoal transition-colors hover:border-nara-walnut has-[:checked]:border-nara-walnut has-[:checked]:bg-nara-sand/30">
+          <input
+            type="radio"
+            name="projectType"
+            value="Commercial"
+            required
+            class="size-4 accent-nara-walnut"
+          />
+          <span>{copy.fields.commercialOption}</span>
+        </label>
+      </div>
+      <p id="nara-project-type-error" data-field-error="projectType" class="mt-1.5 hidden text-xs text-[#7D2B1E]"></p>
+    </fieldset>
+
+    <div class="grid gap-6 sm:grid-cols-2">
+      <div>
+        <label for="nara-service" class="block text-xs font-semibold uppercase tracking-[0.12em] text-nara-walnut">
+          {copy.fields.serviceLabel}
+        </label>
+        <select
+          id="nara-service"
+          name="service"
+          required
+          aria-describedby="nara-service-error"
+          class="mt-2 block w-full border border-nara-walnut/30 bg-nara-ivory px-3.5 py-3 text-sm text-nara-charcoal focus:border-nara-walnut focus:outline-none"
+        >
+          <option value="">{copy.fields.servicePlaceholder}</option>
+          {services.map((service) => (
+            <option value={service.title[lang]}>{service.title[lang]}</option>
+          ))}
+        </select>
+        <p id="nara-service-error" data-field-error="service" class="mt-1.5 hidden text-xs text-[#7D2B1E]"></p>
+      </div>
+
+      <div>
+        <label for="nara-room-type" class="block text-xs font-semibold uppercase tracking-[0.12em] text-nara-walnut">
+          {copy.fields.roomTypeLabel}
+        </label>
+        <input
+          id="nara-room-type"
+          name="roomType"
+          type="text"
+          placeholder={copy.fields.roomTypePlaceholder}
+          class="mt-2 block w-full border border-nara-walnut/30 bg-nara-ivory px-3.5 py-3 text-sm text-nara-charcoal placeholder:text-nara-charcoal/45 focus:border-nara-walnut focus:outline-none"
+        />
+      </div>
+    </div>
+
+    <div class="grid gap-6 sm:grid-cols-2">
+      <div>
+        <label for="nara-location" class="block text-xs font-semibold uppercase tracking-[0.12em] text-nara-walnut">
+          {copy.fields.locationLabel}
+        </label>
+        <input
+          id="nara-location"
+          name="location"
+          type="text"
+          required
+          placeholder={copy.fields.locationPlaceholder}
+          aria-describedby="nara-location-error"
+          class="mt-2 block w-full border border-nara-walnut/30 bg-nara-ivory px-3.5 py-3 text-sm text-nara-charcoal placeholder:text-nara-charcoal/45 focus:border-nara-walnut focus:outline-none"
+        />
+        <p id="nara-location-error" data-field-error="location" class="mt-1.5 hidden text-xs text-[#7D2B1E]"></p>
+      </div>
+
+      <div>
+        <label for="nara-budget" class="block text-xs font-semibold uppercase tracking-[0.12em] text-nara-walnut">
+          {copy.fields.budgetLabel}
+        </label>
+        <input
+          id="nara-budget"
+          name="budget"
+          type="text"
+          placeholder={copy.fields.budgetPlaceholder}
+          class="mt-2 block w-full border border-nara-walnut/30 bg-nara-ivory px-3.5 py-3 text-sm text-nara-charcoal placeholder:text-nara-charcoal/45 focus:border-nara-walnut focus:outline-none"
+        />
+      </div>
+    </div>
+
+    <div>
+      <label for="nara-description" class="block text-xs font-semibold uppercase tracking-[0.12em] text-nara-walnut">
+        {copy.fields.descriptionLabel}
+      </label>
+      <textarea
+        id="nara-description"
+        name="description"
+        rows="4"
+        required
+        placeholder={copy.fields.descriptionPlaceholder}
+        aria-describedby="nara-description-error"
+        class="mt-2 block w-full border border-nara-walnut/30 bg-nara-ivory px-3.5 py-3 text-sm leading-6 text-nara-charcoal placeholder:text-nara-charcoal/45 focus:border-nara-walnut focus:outline-none"
+      ></textarea>
+      <p id="nara-description-error" data-field-error="description" class="mt-1.5 hidden text-xs text-[#7D2B1E]"></p>
+    </div>
+
+    <p class="border-l-2 border-nara-sage/60 pl-3.5 text-xs leading-6 text-nara-charcoal/78">
+      {copy.privacyNote}
+    </p>
+
+    <div class="flex flex-col gap-3 pt-1 sm:flex-row sm:items-center">
+      <button
+        type="submit"
+        class="inline-flex min-h-12 cursor-pointer items-center justify-center rounded-full bg-nara-walnut px-7 text-xs font-semibold tracking-wide text-nara-ivory transition-colors hover:bg-nara-charcoal active:scale-[0.99]"
+      >
+        <span>{copy.submitLabel}</span>
+        <span class="ml-2.5" aria-hidden="true">↗</span>
+      </button>
+      <button
+        type="reset"
+        class="inline-flex min-h-12 cursor-pointer items-center justify-center rounded-full border border-nara-walnut/30 px-6 text-xs font-medium text-nara-charcoal transition-colors hover:border-nara-walnut hover:text-nara-walnut"
+      >
+        {copy.resetLabel}
+      </button>
+    </div>
+  </form>
+
+  <div
+    data-form-result
+    hidden
+    tabindex="-1"
+    aria-live="polite"
+    class="mt-8 border border-nara-walnut/25 bg-nara-ivory p-5 sm:p-6"
+  >
+    <p class="font-display text-2xl font-normal text-nara-charcoal" data-result-title></p>
+    <p class="mt-2 text-xs leading-6 text-nara-charcoal/80" data-result-body></p>
+
+    <div class="mt-4 flex flex-wrap items-center gap-3">
+      <a
+        data-result-wa-link
+        hidden
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex min-h-11 items-center justify-center rounded-full bg-nara-walnut px-6 text-xs font-semibold tracking-wide text-nara-ivory transition-colors hover:bg-nara-charcoal"
+      >
+        <span data-result-wa-label>{copy.result.openWhatsappButton}</span>
+        <span class="ml-2" aria-hidden="true">↗</span>
+      </a>
+      <button
+        type="button"
+        data-copy-message
+        class="inline-flex min-h-11 cursor-pointer items-center justify-center rounded-full border border-nara-walnut/35 px-5 text-xs font-semibold text-nara-walnut transition-colors hover:bg-nara-sand/30"
+      >
+        {copy.result.copyButton}
+      </button>
+    </div>
+
+    <div class="mt-5 border-t border-nara-walnut/15 pt-4">
+      <p class="text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-nara-walnut">
+        {copy.result.previewLabel}
+      </p>
+      <pre
+        data-result-preview
+        class="mt-2 overflow-x-auto whitespace-pre-wrap break-words bg-[#EFE9DF] p-3.5 font-sans text-xs leading-6 text-nara-charcoal/85"
+      ></pre>
+    </div>
+  </div>
+</div>
+
+<script>
+  import type { SiteLanguage } from '@/data/navigation';
+  import {
+    buildConsultationWhatsappMessage,
+    buildWhatsappUrl,
+    normalizeVisitorWhatsappNumber,
+    type ConsultationFormData,
+  } from '@/utils/whatsapp';
+
+  const roots = document.querySelectorAll<HTMLElement>('[data-consultation-form-root]');
+
+  roots.forEach((root) => {
+    const lang = (root.dataset.lang === 'en' ? 'en' : 'id') as SiteLanguage;
+    const configuredNumber = root.dataset.waNumber ?? '';
+    const rawMessages = root.dataset.messages ?? '{}';
+    const messages = JSON.parse(rawMessages) as {
+      errorSummaryTitle: string;
+      errors: Record<'name' | 'whatsapp' | 'projectType' | 'service' | 'location' | 'description', string>;
+      result: {
+        readyTitle: string;
+        readyBody: string;
+        openWhatsappButton: string;
+        unconfiguredTitle: string;
+        unconfiguredBody: string;
+        copyButton: string;
+        copiedLabel: string;
+      };
+    };
+
+    const form = root.querySelector<HTMLFormElement>('[data-consultation-form]');
+    const errorSummary = root.querySelector<HTMLElement>('[data-form-error-summary]');
+    const errorSummaryTitle = root.querySelector<HTMLElement>('[data-error-summary-title]');
+    const errorSummaryList = root.querySelector<HTMLElement>('[data-error-summary-list]');
+    const resultBox = root.querySelector<HTMLElement>('[data-form-result]');
+    const resultTitle = root.querySelector<HTMLElement>('[data-result-title]');
+    const resultBody = root.querySelector<HTMLElement>('[data-result-body]');
+    const resultPreview = root.querySelector<HTMLElement>('[data-result-preview]');
+    const resultWaLink = root.querySelector<HTMLAnchorElement>('[data-result-wa-link]');
+    const copyBtn = root.querySelector<HTMLButtonElement>('[data-copy-message]');
+
+    if (!form) return;
+
+    let latestFormattedMessage = '';
+
+    const fieldSelectors: Record<'name' | 'whatsapp' | 'projectType' | 'service' | 'location' | 'description', string> = {
+      name: '[name="name"]',
+      whatsapp: '[name="whatsapp"]',
+      projectType: 'input[name="projectType"]',
+      service: '[name="service"]',
+      location: '[name="location"]',
+      description: '[name="description"]',
+    };
+
+    function clearErrors() {
+      if (errorSummary) errorSummary.hidden = true;
+      if (errorSummaryList) errorSummaryList.innerHTML = '';
+
+      Object.keys(fieldSelectors).forEach((key) => {
+        const errorEl = root.querySelector<HTMLElement>(`[data-field-error="${key}"]`);
+        if (errorEl) {
+          errorEl.textContent = '';
+          errorEl.classList.add('hidden');
+        }
+        root.querySelectorAll<HTMLElement>(fieldSelectors[key as keyof typeof fieldSelectors]).forEach((el) => {
+          el.removeAttribute('aria-invalid');
+        });
+      });
+    }
+
+    function setFieldError(key: keyof typeof fieldSelectors, message: string) {
+      const errorEl = root.querySelector<HTMLElement>(`[data-field-error="${key}"]`);
+      if (errorEl) {
+        errorEl.textContent = message;
+        errorEl.classList.remove('hidden');
+      }
+      root.querySelectorAll<HTMLElement>(fieldSelectors[key]).forEach((el) => {
+        el.setAttribute('aria-invalid', 'true');
+      });
+    }
+
+    form.addEventListener('reset', () => {
+      clearErrors();
+      if (resultBox) resultBox.hidden = true;
+      latestFormattedMessage = '';
+    });
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      clearErrors();
+
+      const formData = new FormData(form);
+      const name = String(formData.get('name') ?? '').trim();
+      const whatsapp = String(formData.get('whatsapp') ?? '').trim();
+      const projectTypeRaw = String(formData.get('projectType') ?? '').trim();
+      const service = String(formData.get('service') ?? '').trim();
+      const roomType = String(formData.get('roomType') ?? '').trim();
+      const location = String(formData.get('location') ?? '').trim();
+      const budget = String(formData.get('budget') ?? '').trim();
+      const description = String(formData.get('description') ?? '').trim();
+
+      const invalidFields: Array<{ key: keyof typeof fieldSelectors; message: string }> = [];
+
+      if (name.length < 2) {
+        invalidFields.push({ key: 'name', message: messages.errors.name });
+      }
+      if (!normalizeVisitorWhatsappNumber(whatsapp)) {
+        invalidFields.push({ key: 'whatsapp', message: messages.errors.whatsapp });
+      }
+      if (projectTypeRaw !== 'Residential' && projectTypeRaw !== 'Commercial') {
+        invalidFields.push({ key: 'projectType', message: messages.errors.projectType });
+      }
+      if (!service) {
+        invalidFields.push({ key: 'service', message: messages.errors.service });
+      }
+      if (location.length < 2) {
+        invalidFields.push({ key: 'location', message: messages.errors.location });
+      }
+      if (description.length < 10) {
+        invalidFields.push({ key: 'description', message: messages.errors.description });
+      }
+
+      if (invalidFields.length > 0) {
+        if (resultBox) resultBox.hidden = true;
+
+        invalidFields.forEach(({ key, message }) => {
+          setFieldError(key, message);
+          if (errorSummaryList) {
+            const li = document.createElement('li');
+            li.textContent = message;
+            errorSummaryList.appendChild(li);
+          }
+        });
+
+        if (errorSummaryTitle) errorSummaryTitle.textContent = messages.errorSummaryTitle;
+        if (errorSummary) errorSummary.hidden = false;
+
+        const firstError = invalidFields[0];
+        if (firstError) {
+          const firstInvalidControl = root.querySelector<HTMLElement>(fieldSelectors[firstError.key]);
+          firstInvalidControl?.focus();
+        }
+        return;
+      }
+
+      const payload: ConsultationFormData = {
+        name,
+        visitorWhatsapp: whatsapp,
+        projectType: projectTypeRaw as 'Residential' | 'Commercial',
+        service,
+        roomType,
+        location,
+        budget,
+        description,
+      };
+
+      const formattedMessage = buildConsultationWhatsappMessage(payload, lang);
+      latestFormattedMessage = formattedMessage;
+
+      const waUrl = buildWhatsappUrl(configuredNumber, formattedMessage);
+
+      if (resultPreview) resultPreview.textContent = formattedMessage;
+
+      if (waUrl) {
+        if (resultTitle) resultTitle.textContent = messages.result.readyTitle;
+        if (resultBody) resultBody.textContent = messages.result.readyBody;
+        if (resultWaLink) {
+          resultWaLink.href = waUrl;
+          resultWaLink.hidden = false;
+        }
+        window.open(waUrl, '_blank', 'noopener,noreferrer');
+      } else {
+        if (resultTitle) resultTitle.textContent = messages.result.unconfiguredTitle;
+        if (resultBody) resultBody.textContent = messages.result.unconfiguredBody;
+        if (resultWaLink) {
+          resultWaLink.removeAttribute('href');
+          resultWaLink.hidden = true;
+        }
+      }
+
+      if (resultBox) {
+        resultBox.hidden = false;
+        resultBox.focus();
+      }
+    });
+
+    copyBtn?.addEventListener('click', async () => {
+      if (!latestFormattedMessage || !navigator.clipboard) return;
+      try {
+        await navigator.clipboard.writeText(latestFormattedMessage);
+        copyBtn.textContent = messages.result.copiedLabel;
+        window.setTimeout(() => {
+          copyBtn.textContent = messages.result.copyButton;
+        }, 2000);
+      } catch {
+        // Clipboard permission denied — preview text remains visible for manual selection.
+      }
+    });
+  });
+</script>

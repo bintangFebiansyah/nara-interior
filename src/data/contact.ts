@@ -1,4 +1,5 @@
 import type { SiteLanguage } from '@/data/navigation';
+import { normalizeBusinessWhatsappNumber } from '@/utils/whatsapp';
 
 export interface ContactConfig {
   whatsappNumber: string | null;
@@ -8,10 +9,10 @@ export interface ContactConfig {
   socialHandles: Array<{ label: string; handle: string | null }>;
 }
 
-const rawWhatsapp = (import.meta.env.PUBLIC_NARA_WHATSAPP_NUMBER ?? '').trim();
+const rawWhatsapp = import.meta.env.PUBLIC_NARA_WHATSAPP_NUMBER;
 
 export const contactConfig: ContactConfig = {
-  whatsappNumber: rawWhatsapp.length > 0 ? rawWhatsapp : null,
+  whatsappNumber: normalizeBusinessWhatsappNumber(rawWhatsapp),
   email: null,
   studioAddress: null,
   operatingHours: {

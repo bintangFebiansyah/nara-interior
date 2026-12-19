@@ -1,0 +1,70 @@
+---
+import { contactConfig } from '@/data/contact';
+import type { SiteLanguage } from '@/data/navigation';
+import {
+  buildDirectWhatsappGreeting,
+  buildWhatsappUrl,
+  type DirectWhatsappContext,
+} from '@/utils/whatsapp';
+
+interface Props {
+  lang: SiteLanguage;
+  label: string;
+  unconfiguredNote: string;
+  newTabNote?: string;
+  context?: DirectWhatsappContext;
+  tone?: 'light' | 'dark';
+}
+
+const {
+  lang,
+  label,
+  unconfiguredNote,
+  newTabNote = lang === 'id'
+    ? 'Membuka aplikasi atau web WhatsApp di tab baru.'
+    : 'Opens WhatsApp app or web in a new tab.',
+  context,
+  tone = 'light',
+} = Astro.props;
+
+const greeting = buildDirectWhatsappGreeting(lang, context);
+const whatsappUrl = buildWhatsappUrl(contactConfig.whatsappNumber, greeting);
+---
+{whatsappUrl ? (
+  <div>
+    <a
+      href={whatsappUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      class:list={[
+        'inline-flex min-h-12 items-center justify-center rounded-full px-6 text-xs font-semibold tracking-wide transition-colors active:scale-[0.99]',
+        tone === 'dark'
+          ? 'border border-nara-ivory/40 bg-nara-ivory/10 text-nara-ivory hover:bg-nara-ivory hover:text-nara-charcoal'
+          : 'bg-nara-walnut text-nara-ivory hover:bg-nara-charcoal',
+      ]}
+    >
+      <span>{label}</span>
+      <span class="ml-2.5" aria-hidden="true">↗</span>
+    </a>
+    <p
+      class:list={[
+        'mt-2.5 text-xs leading-5',
+        tone === 'dark' ? 'text-nara-ivory/72' : 'text-nara-charcoal/70',
+      ]}
+    >
+      {newTabNote}
+    </p>
+  </div>
+) : (
+  <div
+    class:list={[
+      'border px-4 py-3 text-xs leading-6',
+      tone === 'dark'
+        ? 'border-nara-ivory/25 bg-nara-ivory/8 text-nara-ivory/82'
+        : 'border-nara-walnut/25 bg-nara-ivory/80 text-nara-charcoal/80',
+    ]}
+    role="note"
+  >
+    {unconfiguredNote}
+  </div>
+)}
