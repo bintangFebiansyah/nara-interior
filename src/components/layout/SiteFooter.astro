@@ -9,8 +9,24 @@ interface Props {
 
 const { lang } = Astro.props;
 const navItems = navigation[lang];
+const homePath = lang === 'id' ? '/' : '/en/';
+const projectsPath = lang === 'id' ? '/projects/' : '/en/projects/';
 const servicesPath = lang === 'id' ? '/services/' : '/en/services/';
 const contactPath = lang === 'id' ? '/contact/' : '/en/contact/';
+const currentYear = new Date().getFullYear();
+
+const mobileCoreLinks =
+  lang === 'id'
+    ? [
+        { label: 'Beranda', path: homePath },
+        { label: 'Proyek', path: projectsPath },
+        { label: 'Kontak', path: contactPath },
+      ]
+    : [
+        { label: 'Home', path: homePath },
+        { label: 'Projects', path: projectsPath },
+        { label: 'Contact', path: contactPath },
+      ];
 
 const copy =
   lang === 'id'
@@ -21,8 +37,9 @@ const copy =
         contactHeading: 'Konsultasi',
         contactNote: 'Diskusikan kebutuhan ruang hunian maupun komersial Anda bersama NARA.',
         contactCta: 'Konsultasikan Proyek',
-        contactStatus: 'Kontak langsung & WhatsApp dikonfigurasi pada halaman Kontak.',
+        contactStatus: 'Kontak demo & formulir konsultasi tersedia di halaman Kontak.',
         copyright: 'Seluruh hak cipta dilindungi.',
+        mobileCopyrightSuffix: 'Portofolio konsep.',
         craftNote: 'Dirancang dengan perhatian pada setiap detail.',
       }
     : {
@@ -32,63 +49,91 @@ const copy =
         contactHeading: 'Consultation',
         contactNote: 'Discuss your residential or commercial interior goals with NARA.',
         contactCta: 'Discuss Your Project',
-        contactStatus: 'Direct contact & WhatsApp details are configured on the Contact page.',
+        contactStatus: 'Demo contact details & consultation form are hosted on the Contact page.',
         copyright: 'All rights reserved.',
+        mobileCopyrightSuffix: 'Concept portfolio.',
         craftNote: 'Thoughtfully designed, down to every detail.',
       };
 ---
 <footer class="border-t border-nara-walnut/15 bg-[#EEE8DE]">
-  <div class="mx-auto grid max-w-[1440px] gap-10 px-5 py-14 sm:px-8 md:grid-cols-2 lg:grid-cols-[1.35fr_0.85fr_1fr_1fr] lg:px-12 lg:py-16">
-    <div class="max-w-sm">
-      <a href={lang === 'id' ? '/' : '/en/'} class="inline-flex flex-col leading-none" aria-label={brand.fullName}>
-        <span class="font-display text-3xl font-medium tracking-[0.08em] text-nara-walnut">{brand.name}</span>
-        <span class="mt-1 font-sans text-[0.55rem] font-semibold tracking-[0.27em] text-nara-walnut/85">{brand.descriptor}</span>
-      </a>
-      <p class="mt-5 text-sm leading-7 text-nara-charcoal/80">{brand.tagline}</p>
-      <p class="mt-3 text-xs leading-6 text-nara-charcoal/70">{copy.disclosure}</p>
-    </div>
+  <!-- Compact Mobile Footer (< 768px) -->
+  <div class="mx-auto max-w-[1440px] px-5 py-9 sm:px-8 md:hidden">
+    <a href={homePath} class="inline-flex flex-col leading-none" aria-label={brand.fullName}>
+      <span class="font-display text-[1.75rem] font-medium tracking-[0.08em] text-nara-walnut">{brand.name}</span>
+      <span class="mt-1 font-sans text-[0.55rem] font-semibold tracking-[0.27em] text-nara-walnut/85">{brand.descriptor}</span>
+    </a>
+    <p class="mt-3 text-sm leading-6 text-nara-charcoal/80">{brand.tagline}</p>
 
-    <div>
-      <p class="text-[0.68rem] font-semibold uppercase tracking-[0.2em] text-nara-walnut">{copy.navHeading}</p>
-      <nav class="mt-4 flex flex-col gap-2.5" aria-label={lang === 'id' ? 'Navigasi footer' : 'Footer navigation'}>
-        {navItems.map((item) => (
-          <a href={item.path} class="inline-flex min-h-8 items-center text-sm text-nara-charcoal/80 transition-colors hover:text-nara-walnut">
+    <nav class="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 border-y border-nara-walnut/12 py-2.5" aria-label={lang === 'id' ? 'Navigasi ringkas footer' : 'Compact footer navigation'}>
+      {mobileCoreLinks.map((item, index) => (
+        <>
+          {index > 0 && <span class="text-nara-walnut/35" aria-hidden="true">·</span>}
+          <a href={item.path} class="inline-flex min-h-11 items-center px-1 text-sm font-medium text-nara-charcoal transition-colors hover:text-nara-walnut">
             {item.label}
           </a>
-        ))}
-      </nav>
-    </div>
+        </>
+      ))}
+    </nav>
 
-    <div>
-      <p class="text-[0.68rem] font-semibold uppercase tracking-[0.2em] text-nara-walnut">{copy.servicesHeading}</p>
-      <ul class="mt-4 flex flex-col gap-2.5">
-        {services.map((service) => (
-          <li>
-            <a href={servicesPath} class="inline-flex min-h-8 items-center text-sm text-nara-charcoal/80 transition-colors hover:text-nara-walnut">
-              {service.title[lang]}
-            </a>
-          </li>
-        ))}
-      </ul>
-    </div>
-
-    <div>
-      <p class="text-[0.68rem] font-semibold uppercase tracking-[0.2em] text-nara-walnut">{copy.contactHeading}</p>
-      <p class="mt-4 text-sm leading-6 text-nara-charcoal/80">{copy.contactNote}</p>
-      <a
-        href={contactPath}
-        class="mt-4 inline-flex min-h-10 items-center rounded-full border border-nara-walnut/35 bg-nara-ivory/70 px-5 py-2 text-xs font-semibold tracking-wide text-nara-walnut transition-colors hover:bg-nara-walnut hover:text-nara-ivory"
-      >
-        {copy.contactCta} <span class="ml-2" aria-hidden="true">↗</span>
-      </a>
-      <p class="mt-4 text-xs leading-5 text-nara-charcoal/70">{copy.contactStatus}</p>
-    </div>
+    <p class="mt-4 text-xs leading-5 text-nara-charcoal/70">
+      © {currentYear} {brand.fullName}. {copy.mobileCopyrightSuffix}
+    </p>
   </div>
 
-  <div class="border-t border-nara-walnut/12">
-    <div class="mx-auto flex max-w-[1440px] flex-col gap-2 px-5 py-5 text-xs text-nara-charcoal/70 sm:px-8 md:flex-row md:items-center md:justify-between lg:px-12">
-      <span>© {new Date().getFullYear()} {brand.fullName}. {copy.copyright}</span>
-      <span>{copy.craftNote}</span>
+  <!-- Full Tablet & Desktop Footer (>= 768px) -->
+  <div class="hidden md:block">
+    <div class="mx-auto grid max-w-[1440px] gap-10 px-8 py-14 md:grid-cols-2 lg:grid-cols-[1.35fr_0.85fr_1fr_1fr] lg:px-12 lg:py-16">
+      <div class="max-w-sm">
+        <a href={homePath} class="inline-flex flex-col leading-none" aria-label={brand.fullName}>
+          <span class="font-display text-3xl font-medium tracking-[0.08em] text-nara-walnut">{brand.name}</span>
+          <span class="mt-1 font-sans text-[0.55rem] font-semibold tracking-[0.27em] text-nara-walnut/85">{brand.descriptor}</span>
+        </a>
+        <p class="mt-5 text-sm leading-7 text-nara-charcoal/80">{brand.tagline}</p>
+        <p class="mt-3 text-xs leading-6 text-nara-charcoal/70">{copy.disclosure}</p>
+      </div>
+
+      <div>
+        <p class="text-[0.68rem] font-semibold uppercase tracking-[0.2em] text-nara-walnut">{copy.navHeading}</p>
+        <nav class="mt-4 flex flex-col gap-2.5" aria-label={lang === 'id' ? 'Navigasi footer' : 'Footer navigation'}>
+          {navItems.map((item) => (
+            <a href={item.path} class="inline-flex min-h-8 items-center text-sm text-nara-charcoal/80 transition-colors hover:text-nara-walnut">
+              {item.label}
+            </a>
+          ))}
+        </nav>
+      </div>
+
+      <div>
+        <p class="text-[0.68rem] font-semibold uppercase tracking-[0.2em] text-nara-walnut">{copy.servicesHeading}</p>
+        <ul class="mt-4 flex flex-col gap-2.5">
+          {services.map((service) => (
+            <li>
+              <a href={servicesPath} class="inline-flex min-h-8 items-center text-sm text-nara-charcoal/80 transition-colors hover:text-nara-walnut">
+                {service.title[lang]}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div>
+        <p class="text-[0.68rem] font-semibold uppercase tracking-[0.2em] text-nara-walnut">{copy.contactHeading}</p>
+        <p class="mt-4 text-sm leading-6 text-nara-charcoal/80">{copy.contactNote}</p>
+        <a
+          href={contactPath}
+          class="mt-4 inline-flex min-h-10 items-center rounded-full border border-nara-walnut/35 bg-nara-ivory/75 px-5 py-2 text-xs font-semibold tracking-wide text-nara-walnut transition-colors hover:bg-nara-walnut hover:text-nara-ivory"
+        >
+          {copy.contactCta} <span class="ml-2" aria-hidden="true">↗</span>
+        </a>
+        <p class="mt-4 text-xs leading-5 text-nara-charcoal/70">{copy.contactStatus}</p>
+      </div>
+    </div>
+
+    <div class="border-t border-nara-walnut/12">
+      <div class="mx-auto flex max-w-[1440px] flex-col gap-2 px-8 py-5 text-xs text-nara-charcoal/70 md:flex-row md:items-center md:justify-between lg:px-12">
+        <span>© {currentYear} {brand.fullName}. {copy.copyright}</span>
+        <span>{copy.craftNote}</span>
+      </div>
     </div>
   </div>
 </footer>

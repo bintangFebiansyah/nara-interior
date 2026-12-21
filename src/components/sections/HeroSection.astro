@@ -44,14 +44,14 @@ const { copy } = Astro.props;
       <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center md:mt-9">
         <a
           href={copy.primaryHref}
-          class="inline-flex min-h-12 items-center justify-center rounded-full bg-nara-walnut px-7 text-xs font-semibold tracking-wide text-nara-ivory transition-colors hover:bg-nara-charcoal"
+          class="inline-flex min-h-12 items-center justify-center rounded-full bg-nara-walnut px-7 text-xs font-semibold tracking-wide text-nara-ivory transition-colors hover:bg-nara-charcoal active:scale-[0.99] active:bg-nara-charcoal"
         >
           <span>{copy.primaryCta}</span>
           <span class="ml-3" aria-hidden="true">↗</span>
         </a>
         <a
           href={copy.secondaryHref}
-          class="inline-flex min-h-12 items-center justify-center rounded-full border border-nara-walnut/40 bg-nara-ivory/75 px-7 text-xs font-semibold tracking-wide text-nara-walnut backdrop-blur-sm transition-colors hover:border-nara-walnut hover:bg-nara-ivory"
+          class="inline-flex min-h-12 items-center justify-center rounded-full border border-nara-walnut/45 bg-nara-ivory/85 px-7 text-xs font-semibold tracking-wide text-nara-walnut backdrop-blur-sm transition-colors hover:border-nara-walnut hover:bg-nara-ivory hover:text-nara-charcoal active:scale-[0.99]"
         >
           <span>{copy.secondaryCta}</span>
           <span class="ml-3" aria-hidden="true">↗</span>

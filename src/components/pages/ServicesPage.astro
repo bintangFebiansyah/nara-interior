@@ -26,9 +26,9 @@ const copy = servicesPageContent[lang];
         {services.map((service) => (
           <a
             href={`#${service.id}`}
-            class="inline-flex min-h-10 items-center rounded-full border border-nara-walnut/25 bg-[#F9F6F0] px-4 text-xs font-medium text-nara-charcoal transition-colors hover:border-nara-walnut hover:bg-nara-walnut hover:text-nara-ivory"
+            class="group inline-flex min-h-10 items-center rounded-full border border-nara-walnut/25 bg-[#F9F6F0] px-4 text-xs font-medium text-nara-charcoal transition-colors hover:border-nara-walnut hover:bg-nara-walnut hover:text-nara-ivory"
           >
-            <span class="mr-2 text-nara-walnut group-hover:text-nara-ivory">{service.number}</span>
+            <span class="mr-2 text-nara-walnut transition-colors group-hover:text-nara-ivory">{service.number}</span>
             <span>{service.title[lang]}</span>
           </a>
         ))}

@@ -87,30 +87,49 @@ const whatsappReady = isWhatsappConfigured();
           <dl class="mt-7 divide-y divide-nara-walnut/15 border-y border-nara-walnut/15 text-sm">
             <div class="py-3.5">
               <dt class="text-xs font-semibold uppercase tracking-[0.14em] text-nara-walnut">{copy.configCard.labels.whatsapp}</dt>
-              <dd class="mt-1 text-nara-charcoal/80">
-                {whatsappReady
-                  ? `${copy.configCard.configuredWhatsappPrefix} +${contactConfig.whatsappNumber}`
-                  : copy.configCard.unconfiguredValue}
+              <dd class="mt-1 text-nara-charcoal">
+                {whatsappReady ? (
+                  <span>{`${copy.configCard.configuredWhatsappPrefix} +${contactConfig.whatsappNumber}`}</span>
+                ) : (
+                  <>
+                    <span class="font-medium">{contactConfig.demoDetails.whatsappDisplay}</span>
+                    <span class="ml-1.5 text-xs text-nara-charcoal/70">({copy.configCard.tags.whatsappInactive})</span>
+                  </>
+                )}
               </dd>
             </div>
             <div class="py-3.5">
               <dt class="text-xs font-semibold uppercase tracking-[0.14em] text-nara-walnut">{copy.configCard.labels.email}</dt>
-              <dd class="mt-1 text-nara-charcoal/80">{contactConfig.email ?? copy.configCard.unconfiguredValue}</dd>
+              <dd class="mt-1 text-nara-charcoal">
+                <span class="font-medium">{contactConfig.demoDetails.email}</span>
+                <span class="ml-1.5 text-xs text-nara-charcoal/70">({copy.configCard.tags.emailDemo})</span>
+              </dd>
             </div>
             <div class="py-3.5">
               <dt class="text-xs font-semibold uppercase tracking-[0.14em] text-nara-walnut">{copy.configCard.labels.studio}</dt>
-              <dd class="mt-1 text-nara-charcoal/80">{contactConfig.studioAddress ?? copy.configCard.unconfiguredValue}</dd>
+              <dd class="mt-1 text-nara-charcoal">
+                <span class="font-medium">{contactConfig.demoDetails.studioAddress}</span>
+                <span class="ml-1.5 text-xs text-nara-charcoal/70">({copy.configCard.tags.locationDemo})</span>
+              </dd>
             </div>
             <div class="py-3.5">
-              <dt class="text-xs font-semibold uppercase tracking-[0.14em] text-nara-walnut">{copy.configCard.labels.hours}</dt>
-              <dd class="mt-1 text-nara-charcoal/80">{contactConfig.operatingHours[lang] ?? copy.configCard.unconfiguredValue}</dd>
+              <dt class="text-xs font-semibold uppercase tracking-[0.14em] text-nara-walnut">
+                {copy.configCard.labels.hours}
+                <span class="ml-1.5 font-normal normal-case tracking-normal text-nara-charcoal/65">
+                  ({copy.configCard.tags.hoursDemo})
+                </span>
+              </dt>
+              <dd class="mt-1.5 space-y-1 text-nara-charcoal">
+                {contactConfig.demoDetails.operatingHours[lang].map((line) => (
+                  <p>{line}</p>
+                ))}
+              </dd>
             </div>
             <div class="py-3.5">
               <dt class="text-xs font-semibold uppercase tracking-[0.14em] text-nara-walnut">{copy.configCard.labels.social}</dt>
-              <dd class="mt-1 text-nara-charcoal/80">
-                {contactConfig.socialHandles.some((item) => item.handle)
-                  ? contactConfig.socialHandles.filter((item) => item.handle).map((item) => `${item.label}: ${item.handle}`).join(' · ')
-                  : copy.configCard.unconfiguredValue}
+              <dd class="mt-1 text-nara-charcoal">
+                <span class="font-medium">Instagram · {contactConfig.demoDetails.instagramHandle}</span>
+                <span class="ml-1.5 text-xs text-nara-charcoal/70">({copy.configCard.tags.socialInactive})</span>
               </dd>
             </div>
           </dl>

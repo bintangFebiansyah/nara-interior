@@ -175,7 +175,13 @@ export interface ContactPageContent {
       hours: string;
       social: string;
     };
-    unconfiguredValue: string;
+    tags: {
+      whatsappInactive: string;
+      emailDemo: string;
+      locationDemo: string;
+      hoursDemo: string;
+      socialInactive: string;
+    };
     configuredWhatsappPrefix: string;
   };
   links: {
@@ -770,18 +776,24 @@ export const contactPageContent: Record<SiteLanguage, ContactPageContent> = {
         'Isi detail di bawah ini untuk menyusun ringkasan proyek yang rapi sebelum dikirim melalui WhatsApp.',
     },
     configCard: {
-      eyebrow: 'STATUS KONFIGURASI KONTAK',
+      eyebrow: 'INFORMASI KONTAK DEMO',
       heading: 'Transparansi demo portofolio konseptual',
       demoNote:
-        'NARA Living & Space merupakan brand konseptual. Kanal di bawah ini membaca dari satu konfigurasi terpusat dan tidak menampilkan nomor fiktif sebagai kontak aktif.',
+        'NARA Living & Space merupakan brand konseptual. Seluruh rincian di bawah ini adalah data simulasi nonaktif untuk demonstrasi tampilan—gunakan formulir konsultasi lokal untuk menyusun brief.',
       labels: {
-        whatsapp: 'Nomor WhatsApp Resmi',
+        whatsapp: 'Nomor WhatsApp',
         email: 'Email Studio',
         studio: 'Alamat Studio',
         hours: 'Jam Operasional',
         social: 'Media Sosial',
       },
-      unconfiguredValue: 'Belum dikonfigurasi untuk mode demo',
+      tags: {
+        whatsappInactive: 'Data demo · tidak aktif',
+        emailDemo: 'Data demo',
+        locationDemo: 'Lokasi demo',
+        hoursDemo: 'Jadwal demo',
+        socialInactive: 'Akun demo · tidak aktif',
+      },
       configuredWhatsappPrefix: 'Aktif untuk konsultasi WhatsApp:',
     },
     links: {
@@ -848,18 +860,24 @@ export const contactPageContent: Record<SiteLanguage, ContactPageContent> = {
         'Complete the fields below to format a clear interior brief ready to send via WhatsApp.',
     },
     configCard: {
-      eyebrow: 'CONTACT CONFIGURATION STATUS',
+      eyebrow: 'DEMO CONTACT INFORMATION',
       heading: 'Conceptual portfolio transparency',
       demoNote:
-        'NARA Living & Space is a conceptual brand. Contact fields below read from one centralized configuration source without any active dummy numbers.',
+        'NARA Living & Space is a conceptual brand. The details below are inactive simulation data for showcase purposes—use the local consultation form to format your project brief.',
       labels: {
-        whatsapp: 'Official WhatsApp Number',
+        whatsapp: 'WhatsApp Number',
         email: 'Studio Email',
         studio: 'Studio Address',
-        hours: 'Business Hours',
-        social: 'Social Channels',
+        hours: 'Operating Hours',
+        social: 'Social Media',
       },
-      unconfiguredValue: 'Not configured for demo preview',
+      tags: {
+        whatsappInactive: 'Demo data · inactive',
+        emailDemo: 'Demo data',
+        locationDemo: 'Demo location',
+        hoursDemo: 'Demo schedule',
+        socialInactive: 'Demo account · inactive',
+      },
       configuredWhatsappPrefix: 'Active for WhatsApp consultation:',
     },
     links: {

@@ -11,39 +11,41 @@
   --font-sans: "DM Sans", Arial, sans-serif;
 }
 
-:root {
-  color-scheme: light;
-  font-family: var(--font-sans);
-  background: var(--color-nara-ivory);
-  color: var(--color-nara-charcoal);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
+@layer base {
+  :root {
+    color-scheme: light;
+    font-family: var(--font-sans);
+    background: var(--color-nara-ivory);
+    color: var(--color-nara-charcoal);
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
 
-html {
-  scroll-behavior: smooth;
-  background: var(--color-nara-ivory);
-}
+  html {
+    scroll-behavior: smooth;
+    background: var(--color-nara-ivory);
+  }
 
-body {
-  min-width: 320px;
-  margin: 0;
+  body {
+    min-width: 320px;
+    margin: 0;
+  }
+
+  a {
+    color: inherit;
+  }
+
+  button,
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
 }
 
 ::selection {
   color: var(--color-nara-ivory);
   background: var(--color-nara-walnut);
-}
-
-a {
-  color: inherit;
-}
-
-button,
-a {
-  -webkit-tap-highlight-color: transparent;
 }
 
 :focus-visible {
