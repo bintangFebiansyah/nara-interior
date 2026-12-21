@@ -88,7 +88,7 @@ export interface HomepageCopy {
 export const homepageContent: Record<SiteLanguage, HomepageCopy> = {
   id: {
     meta: {
-      title: 'Interior Design & Build',
+      title: 'Desain & Pengerjaan Interior',
       description:
         'NARA Living & Space merancang ruang yang selaras dengan kebutuhan, karakter, dan aktivitas Anda—untuk hunian maupun ruang komersial.',
     },

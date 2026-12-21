@@ -8,12 +8,29 @@ interface Props {
   title: string;
   description: string;
   lang?: 'id' | 'en';
+  noindex?: boolean;
 }
 
-const { title, description, lang = getLanguageFromPath(Astro.url.pathname) } = Astro.props;
+const {
+  title,
+  description,
+  lang = getLanguageFromPath(Astro.url.pathname),
+  noindex = false,
+} = Astro.props;
+
 const pathname = Astro.url.pathname;
-const canonicalOrigin = import.meta.env.PUBLIC_SITE_URL;
-const canonicalUrl = canonicalOrigin ? new URL(pathname, canonicalOrigin).toString() : undefined;
+const rawSiteUrl = (import.meta.env.PUBLIC_SITE_URL ?? '').trim();
+
+let canonicalOrigin: string | undefined;
+if (rawSiteUrl) {
+  try {
+    canonicalOrigin = new URL(rawSiteUrl).origin;
+  } catch {
+    canonicalOrigin = undefined;
+  }
+}
+
+const canonicalUrl = !noindex && canonicalOrigin ? new URL(pathname, canonicalOrigin).toString() : undefined;
 const idPath = getEquivalentLanguagePath(pathname, 'id');
 const enPath = getEquivalentLanguagePath(pathname, 'en');
 ---
@@ -24,23 +41,34 @@ const enPath = getEquivalentLanguagePath(pathname, 'en');
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#F5F1E9" />
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="NARA Living & Space" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:locale" content={lang === 'id' ? 'id_ID' : 'en_US'} />
+    {canonicalUrl && <meta property="og:url" content={canonicalUrl} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
     <link
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=DM+Sans:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
     {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
-    {canonicalOrigin && <link rel="alternate" hreflang="id" href={new URL(idPath, canonicalOrigin).toString()} />}
-    {canonicalOrigin && <link rel="alternate" hreflang="en" href={new URL(enPath, canonicalOrigin).toString()} />}
-    {canonicalOrigin && <link rel="alternate" hreflang="x-default" href={new URL(idPath, canonicalOrigin).toString()} />}
-    <title>{title} | NARA Living & Space</title>
+    {!noindex && canonicalOrigin && (
+      <link rel="alternate" hreflang="id" href={new URL(idPath, canonicalOrigin).toString()} />
+    )}
+    {!noindex && canonicalOrigin && (
+      <link rel="alternate" hreflang="en" href={new URL(enPath, canonicalOrigin).toString()} />
+    )}
+    {!noindex && canonicalOrigin && (
+      <link rel="alternate" hreflang="x-default" href={new URL(idPath, canonicalOrigin).toString()} />
+    )}
+    <title>{title} | NARA Living &amp; Space</title>
   </head>
   <body class="min-h-screen bg-nara-ivory text-nara-charcoal antialiased">
     <a

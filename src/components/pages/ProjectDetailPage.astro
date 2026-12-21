@@ -14,10 +14,14 @@ const { lang, project } = Astro.props;
 const copy = projectsPageContent[lang];
 const categoryLabel = copy.labels[project.category];
 const relatedProjects = projects.filter((item) => item.slug !== project.slug && item.category === project.category);
+const pageTitle =
+  lang === 'id'
+    ? `${project.title[lang]} — Studi Konsep (${project.statusLabel[lang]})`
+    : `${project.title[lang]} — ${project.statusLabel[lang]}`;
 ---
 <BaseLayout
   lang={lang}
-  title={`${project.title[lang]} — ${project.statusLabel[lang]}`}
+  title={pageTitle}
   description={project.summary[lang]}
 >
   <article>

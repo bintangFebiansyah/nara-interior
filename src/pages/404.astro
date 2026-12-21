@@ -1,9 +1,45 @@
 ---
-import PagePlaceholder from '@/components/ui/PagePlaceholder.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
 ---
-<PagePlaceholder
+<BaseLayout
   lang="id"
   title="Halaman Tidak Ditemukan"
   description="Halaman yang Anda cari tidak tersedia atau telah dipindahkan."
-  eyebrow="404 — NOT FOUND"
-/>
+  noindex={true}
+>
+  <section class="mx-auto flex min-h-[62vh] max-w-[1440px] flex-col justify-center px-5 py-20 sm:px-8 lg:px-12 lg:py-28">
+    <p class="text-[0.68rem] font-semibold uppercase tracking-[0.22em] text-nara-walnut">404 — NOT FOUND</p>
+    <h1 class="mt-4 max-w-2xl font-display text-[clamp(2.5rem,5vw,4.5rem)] leading-[1.04] font-normal tracking-[-0.025em] text-nara-charcoal">
+      Halaman tidak ditemukan.
+    </h1>
+    <p class="mt-5 max-w-xl text-sm leading-7 text-nara-charcoal/80 sm:text-base sm:leading-8">
+      Tautan yang Anda tuju mungkin telah berubah atau tidak tersedia. Anda dapat kembali ke beranda atau meninjau portofolio konsep kami.
+    </p>
+    <p class="mt-2 max-w-xl text-xs leading-6 text-nara-charcoal/65">
+      The page you requested could not be found. Return to the homepage or browse our conceptual projects.
+    </p>
+
+    <div class="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
+      <a
+        href="/"
+        class="inline-flex min-h-12 items-center justify-center rounded-full bg-nara-walnut px-7 text-xs font-semibold tracking-wide text-nara-ivory transition-colors hover:bg-nara-charcoal"
+      >
+        <span>Kembali ke Beranda (ID)</span>
+        <span class="ml-2.5" aria-hidden="true">↗</span>
+      </a>
+      <a
+        href="/en/"
+        class="inline-flex min-h-12 items-center justify-center rounded-full border border-nara-walnut/35 bg-[#F9F6F0] px-7 text-xs font-semibold tracking-wide text-nara-walnut transition-colors hover:border-nara-walnut hover:bg-nara-ivory"
+      >
+        <span>English Home</span>
+        <span class="ml-2.5" aria-hidden="true">↗</span>
+      </a>
+      <a
+        href="/projects/"
+        class="inline-flex min-h-12 items-center justify-center px-4 text-xs font-semibold uppercase tracking-[0.14em] text-nara-walnut underline decoration-nara-walnut/40 underline-offset-4 transition-colors hover:text-nara-charcoal"
+      >
+        Lihat Portofolio
+      </a>
+    </div>
+  </section>
+</BaseLayout>
