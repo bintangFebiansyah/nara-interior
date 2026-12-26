@@ -19,9 +19,9 @@ const copy = homepageContent[lang];
 ---
 <BaseLayout lang={lang} title={copy.meta.title} description={copy.meta.description}>
   <HeroSection copy={copy.hero} />
+  <FeaturedProjectsSection lang={lang} copy={copy.projects} />
   <AboutPreviewSection copy={copy.about} />
   <ServicesOverviewSection lang={lang} copy={copy.services} />
-  <FeaturedProjectsSection lang={lang} copy={copy.projects} />
   <WhyNaraSection copy={copy.whyNara} />
   <ProcessPreviewSection copy={copy.process} />
   <ConsultationCtaSection copy={copy.consultationCta} />
